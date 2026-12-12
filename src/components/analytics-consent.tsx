@@ -6,6 +6,8 @@ import type { Locale } from "@/i18n/config";
 
 const ID = "G-DKW7C84LRB";
 const KEY = "zapleo-analytics-consent-v1";
+/** Cloudflare Web Analytics site tag: public by design. */
+const CF_BEACON_TOKEN = "f95849a088f0436aac2e3c202f12f256";
 const MAX_AGE = 180 * 24 * 60 * 60 * 1000;
 type Choice = "granted" | "denied";
 type AnalyticsWindow = Window & {
@@ -21,7 +23,7 @@ const copy: Record<
 > = {
 	en: [
 		"Optional analytics",
-		"Allow Google Analytics cookies to count visits and contact clicks? No ad profiles. Saved for 180 days.",
+		"Count visits and contact clicks with Google Analytics (cookies) and Cloudflare? No ad profiles. Saved 180 days.",
 		"Allow analytics",
 		"Reject analytics",
 		"Analytics settings",
@@ -29,7 +31,7 @@ const copy: Record<
 	],
 	ru: [
 		"Необязательная аналитика",
-		"Разрешить cookies Google Analytics, чтобы считать визиты и клики по контактам? Без рекламных профилей. Выбор хранится 180 дней.",
+		"Считать визиты и клики: Google Analytics (cookies) и Cloudflare? Без рекламы, выбор на 180 дней.",
 		"Разрешить аналитику",
 		"Отклонить аналитику",
 		"Настройки аналитики",
@@ -37,7 +39,7 @@ const copy: Record<
 	],
 	uk: [
 		"Необов’язкова аналітика",
-		"Дозволити cookies Google Analytics, щоб рахувати візити та натискання на контакти? Без рекламних профілів. Вибір зберігається 180 днів.",
+		"Рахувати візити та кліки: Google Analytics (cookies) і Cloudflare? Без реклами, вибір на 180 днів.",
 		"Дозволити аналітику",
 		"Відхилити аналітику",
 		"Налаштування аналітики",
@@ -81,6 +83,16 @@ function stopAnalytics() {
 			document.cookie =
 				name + "=; Max-Age=0; Path=/" + (domain ? "; Domain=" + domain : "");
 	}
+}
+
+/** Cookieless page-view and performance beacon; loaded only after consent. */
+function loadCloudflareBeacon() {
+	const script = document.createElement("script");
+	script.id = "zapleo-cf-beacon";
+	script.type = "module";
+	script.src = "https://static.cloudflareinsights.com/beacon.min.js";
+	script.dataset.cfBeacon = JSON.stringify({ token: CF_BEACON_TOKEN });
+	document.head.appendChild(script);
 }
 
 export function AnalyticsConsent({ locale }: { locale: Locale }) {
@@ -155,6 +167,7 @@ export function AnalyticsConsent({ locale }: { locale: Locale }) {
 			script.referrerPolicy = "origin";
 			script.src = "https://www.googletagmanager.com/gtag/js?id=" + ID;
 			document.head.appendChild(script);
+			loadCloudflareBeacon();
 		}
 		if (lastPage !== pageLocation) {
 			lastPage = pageLocation;
@@ -248,7 +261,15 @@ export function AnalyticsConsent({ locale }: { locale: Locale }) {
 							target="_blank"
 							rel="noopener noreferrer"
 						>
-							Google Privacy
+							Google
+						</a>{" "}
+						·{" "}
+						<a
+							href="https://www.cloudflare.com/privacypolicy/"
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							Cloudflare
 						</a>
 					</p>
 					<div className="consent-actions">
