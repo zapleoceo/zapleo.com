@@ -200,3 +200,39 @@ test("blocked storage never enables analytics", async ({ page }) => {
 	).toBeVisible();
 	await expect(page.locator("#zapleo-ga4")).toHaveCount(0);
 });
+
+for (const path of [
+	"/",
+	"/ru/",
+	"/uk/",
+	"/revenue-recovery/",
+	"/ru/revenue-recovery/",
+	"/uk/revenue-recovery/",
+]) {
+	test(`Cloudflare beacon waits for consent on ${path}`, async ({ page }) => {
+		const requests: string[] = [];
+		await page.route("https://www.googletagmanager.com/**", (route) =>
+			route.abort(),
+		);
+		await page.route("https://static.cloudflareinsights.com/**", (route) => {
+			requests.push(route.request().url());
+			return route.fulfill({
+				contentType: "application/javascript",
+				headers: { "access-control-allow-origin": "*" },
+				body: "/* no traffic */",
+			});
+		});
+		await page.goto(path, { waitUntil: "networkidle" });
+		expect(requests).toHaveLength(0);
+		await page.locator(".consent button").nth(1).click();
+		await page.reload({ waitUntil: "networkidle" });
+		expect(requests).toHaveLength(0);
+		await page.locator(".consent button").click();
+		await page.locator(".consent button").first().click();
+		await expect.poll(() => requests.length).toBe(1);
+		await expect(page.locator("#zapleo-cf-beacon")).toHaveAttribute(
+			"data-cf-beacon",
+			/f95849a088f0436aac2e3c202f12f256/,
+		);
+	});
+}
