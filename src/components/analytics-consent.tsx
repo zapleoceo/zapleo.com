@@ -23,7 +23,7 @@ const copy: Record<
 > = {
 	en: [
 		"Optional analytics",
-		"Allow Google Analytics (cookies) and Cloudflare Web Analytics to count visits and contact clicks? No ad profiles. Saved 180 days.",
+		"Count visits and contact clicks with Google Analytics (cookies) and Cloudflare? No ad profiles. Saved 180 days.",
 		"Allow analytics",
 		"Reject analytics",
 		"Analytics settings",
@@ -31,7 +31,7 @@ const copy: Record<
 	],
 	ru: [
 		"Необязательная аналитика",
-		"Разрешить Google Analytics (cookies) и Cloudflare Web Analytics считать визиты и клики по контактам? Без рекламных профилей. Выбор на 180 дней.",
+		"Считать визиты и клики: Google Analytics (cookies) и Cloudflare? Без рекламы, выбор на 180 дней.",
 		"Разрешить аналитику",
 		"Отклонить аналитику",
 		"Настройки аналитики",
@@ -39,7 +39,7 @@ const copy: Record<
 	],
 	uk: [
 		"Необов’язкова аналітика",
-		"Дозволити Google Analytics (cookies) і Cloudflare Web Analytics рахувати візити та натискання на контакти? Без рекламних профілів. Вибір на 180 днів.",
+		"Рахувати візити та кліки: Google Analytics (cookies) і Cloudflare? Без реклами, вибір на 180 днів.",
 		"Дозволити аналітику",
 		"Відхилити аналітику",
 		"Налаштування аналітики",
@@ -261,7 +261,7 @@ export function AnalyticsConsent({ locale }: { locale: Locale }) {
 							target="_blank"
 							rel="noopener noreferrer"
 						>
-							Google Privacy
+							Google
 						</a>{" "}
 						·{" "}
 						<a
@@ -269,7 +269,7 @@ export function AnalyticsConsent({ locale }: { locale: Locale }) {
 							target="_blank"
 							rel="noopener noreferrer"
 						>
-							Cloudflare Privacy
+							Cloudflare
 						</a>
 					</p>
 					<div className="consent-actions">
