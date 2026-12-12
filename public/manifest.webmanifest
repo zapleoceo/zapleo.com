@@ -1,16 +1,16 @@
 {
-  "name": "zapleo · Dmitriy Zaporozhets",
-  "short_name": "zapleo",
-  "description": "Dmitriy Zaporozhets builds and tests AI systems inside live business operations.",
-  "start_url": "/",
-  "display": "standalone",
-  "background_color": "#0d0d13",
-  "theme_color": "#0d0d13",
-  "icons": [
-    {
-      "src": "/favicon.ico",
-      "sizes": "any",
-      "type": "image/x-icon"
-    }
-  ]
+	"name": "zapleo \u00b7 Dmitriy Zaporozhets",
+	"short_name": "zapleo",
+	"description": "Dmitriy Zaporozhets puts AI systems into production.",
+	"start_url": "/",
+	"display": "standalone",
+	"background_color": "#0c0d10",
+	"theme_color": "#0c0d10",
+	"icons": [
+		{
+			"src": "/favicon.ico",
+			"sizes": "any",
+			"type": "image/x-icon"
+		}
+	]
 }

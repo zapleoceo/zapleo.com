@@ -1,61 +1,62 @@
-# zapleo.com — 2026 rebuild
+# zapleo.com
 
-Client-acquisition site and selected portfolio for **Dmitriy Zaporozhets** (Zapleo).
-The primary offer is a fixed-scope revenue-recovery diagnosis at `/revenue-recovery/`.
-The buyer path and launch checks are documented in [`docs/SITE_CLIENT_ACQUISITION_PLAN.md`](docs/SITE_CLIENT_ACQUISITION_PLAN.md).
+Personal site of **Dmitriy Zaporozhets**: AI systems architect and AI lead. It sells that role, shows six
+pieces of work without naming clients or employers, and gives indicative price ranges.
 
-## Stack
+## Rules for content
 
-- **Next.js 16.2** (App Router, Turbopack, static export)
-- **React 19.2** + TypeScript 5.9 strict
-- **Tailwind CSS 4** (new engine)
-- EN / UK / RU / ID static routes with typed site copy in `src/content/recovery.ts`
-- No server-side lead form; service CTA opens a prefilled email
-- **Biome** — линтер + форматтер в одном (заменяет ESLint+Prettier)
-- **pnpm@9** — package manager
+- **No client or employer names** (or their products, cities that give them away, or slugs) anywhere in the
+  export. `tests/build-output.test.mjs` enforces the list; add to it when a new engagement starts.
+- **Numbers must be measured.** Each figure on the site has a source (see below). No source, no number.
+- Keep EN, RU and UK in step: the `HomeCopy` type makes a missing field a type error.
 
-## Структура
+| Figure | Source (measured 2026-12-12) |
+|---|---|
+| 100+ branches | branch scope of the ERP product's analytics and org structure |
+| 580k+ events, 13k+ people and organisations | memory system database |
+| 1–4 s search | measured latency of the memory search |
+| 8,700+ agent tasks in 14 days, 97% completed; 16,000+ successful calls | LLM gateway database |
+| 12 providers | active providers in the gateway |
+| 270+ tasks, 8,000+ agent messages | task office database, 2026-10-09 to 2026-12-12 |
+| 800k+ messages, 200k+ listings | listing collector database |
+| 45.2% → 93.6% (1,335 leads), 1,956 calls, ~80 conversations a day | past sales project, July–August 2026 |
+
+Price ranges on the page are indicative and owned by Dmitriy.
+
+## Structure
 
 ```
-zapleo.com-2026/
-├── .archive/              # research dump (gitignored): legacy DB, views, media
-├── .github/workflows/     # CI/CD (deploy.yml)
-├── infra/                 # nginx config, deploy scripts
-├── public/                # статика (favicon, robots, og-image)
-├── src/
-│   ├── app/
-│   │   └── [locale]/      # i18n routing
-│   ├── components/
-│   ├── lib/
-│   ├── content/           # typed service content in four languages
-│   └── i18n/              # shared interface and older portfolio translations
-├── biome.json
-├── next.config.ts
-└── package.json
+src/app/(en)/, src/app/[locale]/   one root layout per language, so <html lang> is correct
+src/app/global-not-found.tsx       404 page
+src/content/home.{en,ru,uk}.ts     all home page text (type: src/content/types.ts)
+src/content/recovery.ts            /revenue-recovery/ text
+src/components/                    header, footer, home sections, analytics consent, JSON-LD
+scripts/redirects.mjs              retired URLs -> meta-refresh pages, runs after `next build`
+scripts/og.mjs                     regenerates public/og.png
+public/llms.txt                    the same facts, for AI assistants
 ```
 
-## Команды
+Next.js 16 static export, React 19, one CSS file, no runtime libraries beyond those. No server, no form:
+contact is Telegram and prefilled email.
 
-```bash
-pnpm dev          # dev server + Turbopack
-pnpm build        # production build → out/
-pnpm test          # Playwright smoke and responsive checks
-```
-
-## Деплой
-
-GitHub Actions on push to `main`:
-1. `pnpm build` (генерирует `out/` со статикой)
-2. `rsync` на сервер в `/var/www/zapleo.com/data/www/zapleo.com/` под юзером `zapleo.com`
-3. nginx (FastPanel) сервит статику + Cloudflare CDN/SSL
-
-The static export cannot enforce Next.js runtime `headers`; nginx/Cloudflare own those rules.
-
-## Локально: первый запуск
+## Commands
 
 ```bash
 pnpm install
-pnpm dev
+pnpm dev                                      # http://localhost:3000
+pnpm build                                    # -> out/
+pnpm lint && pnpm exec tsc --noEmit
+node --test tests/*.test.mjs                  # after build: names, languages, redirects, deploy contract
+CI=1 pnpm test                                # Playwright against out/
 ```
 
-Откроется `http://localhost:3000`.
+Set `PLAYWRIGHT_EXECUTABLE_PATH` to use an installed Chrome instead of the Playwright browser.
+
+## Deploy
+
+Merge to `main`: GitHub Actions lints, type-checks, builds, tests, rsyncs `out/` to nginx behind
+Cloudflare and compares the live home page with the build. Old `/_next/static/` files are kept on purpose
+so cached HTML keeps working (`docs/ai-ui/tasks/broader-zapleo-positioning/release-cache-incident.md`).
+Without Cloudflare purge secrets the check waits for the 30-minute cache to expire.
+
+Analytics is opt-in: [`docs/analytics-consent.md`](docs/analytics-consent.md).

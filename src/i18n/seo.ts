@@ -1,29 +1,19 @@
-const BASE = 'https://zapleo.com';
+import { LOCALES, type Locale, localePath } from "./config";
 
-/** All locale+hreflang pairs for a given path segment (no leading slash). */
+export const SITE = "https://zapleo.com";
+
+/** All hreflang alternates for a route (no leading slash). */
 export function hreflang(path: string): Record<string, string> {
-  const enUrl = path ? `${BASE}/${path}/` : `${BASE}/`;
-  return {
-    en: enUrl,
-    uk: path ? `${BASE}/uk/${path}/` : `${BASE}/uk/`,
-    ru: path ? `${BASE}/ru/${path}/` : `${BASE}/ru/`,
-    id: path ? `${BASE}/id/${path}/` : `${BASE}/id/`,
-    'x-default': enUrl,
-  };
+	const entries = LOCALES.map((l) => [l, SITE + localePath(l, path)] as const);
+	return {
+		...Object.fromEntries(entries),
+		"x-default": SITE + localePath("en", path),
+	};
 }
 
-/** Alternates for EN pages: canonical + hreflang. */
-export function pageAlternates(path: string) {
-  return {
-    canonical: path ? `${BASE}/${path}/` : `${BASE}/`,
-    languages: hreflang(path),
-  };
-}
-
-/** Alternates for locale pages: locale canonical + hreflang. */
-export function localeAlternates(locale: string, path: string) {
-  return {
-    canonical: path ? `${BASE}/${locale}/${path}/` : `${BASE}/${locale}/`,
-    languages: hreflang(path),
-  };
+export function alternates(locale: Locale, path: string) {
+	return {
+		canonical: SITE + localePath(locale, path),
+		languages: hreflang(path),
+	};
 }

@@ -1,29 +1,32 @@
 # zapleo — Dmitriy Zaporozhets
 
-Dmitriy Zaporozhets is a Ukrainian business operator and AI integrator based in Nha Trang, Vietnam. He founded Zapleo, led an IT STEP Academy branch in Jakarta from April to August 2026, and built AI systems alongside that work. He does not represent himself as a traditional programmer; he designs and delivers systems with AI-assisted development and human review.
+Dmitriy Zaporozhets is an AI systems architect and AI lead based in Nha Trang, Vietnam, working remotely. He puts AI systems into production: agents, memory and retrieval, LLM infrastructure with cost control, ERP products and sales automation. He founded Zapleo in 2010 and has 16 years between business problems and the teams that solve them.
 
-## Current service
+## Engagements (indicative ranges, scope written down before start)
 
-Revenue Recovery Sprint: a fixed-scope, ten-business-day diagnostic of one inbound sales funnel. It traces leads from source through CRM, calls, messages and handoffs. Deliverables: measured loss map, opportunity model with stated assumptions, and a first-fix implementation blueprint. Fee: US$5,000, split between start and deliverable review. Full production integration and guaranteed revenue are outside this sprint.
+- AI diagnosis: US$3,000–5,000, 1–2 weeks. A sales-funnel variant is described at https://zapleo.com/revenue-recovery/ (US$5,000, ten business days).
+- Build and launch one system: US$15,000–40,000, 4–10 weeks.
+- Part-time AI lead: US$6,000–12,000 per month, from 3 months.
 
-Service page: https://zapleo.com/revenue-recovery/
-Contact: dima@zapleo.com
+Revenue growth is not guaranteed.
 
-## Selected work
+## Work (client and employer names are left out)
 
-- Stepan: AI sales conversations connected to messaging and CRM, with human handoff and checks on claims. https://stepan2.zapleo.com/
-- AIbroker: model gateway for routing, cost tracking and provider control. https://zapleo.com/work/aibroker/
-- Vera: personal memory system integrating communications into a searchable store. https://github.com/zapleoceo/muai
-- Veranda: hospitality operation in Nha Trang, Vietnam.
+- ERP for a network of 100+ branches: product lead for CRM, HR and learning modules.
+- Personal memory system: 580,000+ indexed events, answers in 1–4 seconds with sources.
+- Task office for AI agents: 270+ tasks and 8,000+ agent messages in two months.
+- LLM gateway: 12 providers, quotas and per-call cost accounting. Source: https://github.com/zapleoceo/AIbroker
+- AI characters in Telegram with voice calls and long-term memory.
+- Sales automation: lead-source attribution raised from 45.2% to 93.6% of 1,335 ad leads.
 
-Past-project figures are not future-performance promises. The site should not be read as a guarantee of extra sales or a statement that Dmitriy is still director of IT STEP Jakarta.
+Figures describe past work measured in 2026; they are not a forecast.
 
-## Site map
+## Contact
 
-- Home: https://zapleo.com/
-- Revenue Recovery Sprint: https://zapleo.com/revenue-recovery/
-- Selected work: https://zapleo.com/work/
-- Profile: https://zapleo.com/now/
-- Contact: https://zapleo.com/contact/
+Telegram: https://t.me/zapleosoft
+Email: dima@zapleo.com
 
-English, Ukrainian, Russian and Indonesian versions are available. AI-Dima pages are a historical education project archive and are not a current service offer.
+## Pages
+
+- https://zapleo.com/ (English), https://zapleo.com/ru/ (Russian), https://zapleo.com/uk/ (Ukrainian)
+- https://zapleo.com/revenue-recovery/

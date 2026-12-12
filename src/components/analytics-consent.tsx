@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import type { Locale } from "@/i18n/config";
 
 const ID = "G-DKW7C84LRB";
 const KEY = "zapleo-analytics-consent-v1";
@@ -14,10 +15,13 @@ type AnalyticsWindow = Window & {
 };
 let initialized = false;
 let lastPage = "";
-const copy = {
+const copy: Record<
+	Locale,
+	readonly [string, string, string, string, string, string]
+> = {
 	en: [
 		"Optional analytics",
-		"Allow Google Analytics to measure page visits and email-link clicks? Google receives device/network data and uses analytics cookies. No advertising profiles, email contents or form values are sent. Rejecting does not affect the site. Your choice is saved for 180 days; change it here anytime.",
+		"Allow Google Analytics cookies to count visits and contact clicks? No ad profiles. Saved for 180 days.",
 		"Allow analytics",
 		"Reject analytics",
 		"Analytics settings",
@@ -25,7 +29,7 @@ const copy = {
 	],
 	ru: [
 		"Необязательная аналитика",
-		"Разрешить Google Analytics измерять посещения и клики по ссылке email? Google получает данные устройства/сети и использует аналитические cookies. Без рекламных профилей, содержимого писем и полей форм. Отказ не влияет на сайт. Выбор хранится 180 дней; изменить его можно здесь.",
+		"Разрешить cookies Google Analytics, чтобы считать визиты и клики по контактам? Без рекламных профилей. Выбор хранится 180 дней.",
 		"Разрешить аналитику",
 		"Отклонить аналитику",
 		"Настройки аналитики",
@@ -33,21 +37,20 @@ const copy = {
 	],
 	uk: [
 		"Необов’язкова аналітика",
-		"Дозволити Google Analytics вимірювати відвідування та натискання email? Google отримує дані пристрою/мережі й використовує аналітичні cookies. Без рекламних профілів, вмісту листів і полів форм. Відмова не впливає на сайт. Вибір зберігається 180 днів; змінити можна тут.",
+		"Дозволити cookies Google Analytics, щоб рахувати візити та натискання на контакти? Без рекламних профілів. Вибір зберігається 180 днів.",
 		"Дозволити аналітику",
 		"Відхилити аналітику",
 		"Налаштування аналітики",
 		"Закрити",
 	],
-	id: [
-		"Analitik opsional",
-		"Izinkan Google Analytics mengukur kunjungan halaman dan klik email? Google menerima data perangkat/jaringan dan memakai cookie analitik. Tanpa profil iklan, isi email atau isian formulir. Penolakan tidak memengaruhi situs. Pilihan disimpan 180 hari dan dapat diubah di sini.",
-		"Izinkan analitik",
-		"Tolak analitik",
-		"Pengaturan analitik",
-		"Tutup",
-	],
-} as const;
+};
+
+/** Contact links that are counted, by href prefix. The link target itself is never sent. */
+const CONTACT_EVENTS = [
+	["mailto:", "contact_email_click"],
+	["https://t.me/", "contact_telegram_click"],
+	["https://wa.me/", "contact_whatsapp_click"],
+] as const;
 
 function readChoice(): Choice | null {
 	try {
@@ -80,20 +83,16 @@ function stopAnalytics() {
 	}
 }
 
-export function AnalyticsConsent() {
+export function AnalyticsConsent({ locale }: { locale: Locale }) {
 	const pathname = usePathname() || "/";
-	const locale = pathname.split("/")[1] as keyof typeof copy;
-	const text = copy[locale] || copy.en;
+	const text = copy[locale];
 	const [choice, setChoice] = useState<Choice | null>(null);
 	const [ready, setReady] = useState(false);
 	const [open, setOpen] = useState(false);
-	// Restrict measurement to public commercial routes. No private/AI-Dima pages.
+	// Restrict measurement to the public commercial routes.
 	const cleanPath =
-		pathname.replace(/^\/(ru|uk|id)(?=\/|$)/, "").replace(/\/$/, "") || "/";
-	const measurable =
-		/^\/(?:about|work|contact|revenue-recovery|colophon|journal|journey|now)?$/.test(
-			cleanPath,
-		);
+		pathname.replace(/^\/(ru|uk)(?=\/|$)/, "").replace(/\/$/, "") || "/";
+	const measurable = /^\/(?:revenue-recovery)?$/.test(cleanPath);
 	const pageLocation = "https://zapleo.com" + pathname.replace(/\/$/, "") + "/";
 
 	useEffect(() => {
@@ -170,8 +169,10 @@ export function AnalyticsConsent() {
 			if (readChoice() !== "granted" || w["ga-disable-G-DKW7C84LRB"]) return;
 			const anchor =
 				event.target instanceof Element ? event.target.closest("a") : null;
-			if (anchor?.getAttribute("href")?.startsWith("mailto:")) {
-				w.gtag?.("event", "contact_email_click", {
+			const href = anchor?.getAttribute("href") ?? "";
+			const match = CONTACT_EVENTS.find(([prefix]) => href.startsWith(prefix));
+			if (match) {
+				w.gtag?.("event", match[1], {
 					send_to: ID,
 					page_location: pageLocation,
 					page_referrer: "",
@@ -233,36 +234,15 @@ export function AnalyticsConsent() {
 		setOpen(false);
 	}
 	if (!ready) return null;
-	const button = {
-		border: "1px solid currentColor",
-		borderRadius: 4,
-		padding: "8px 12px",
-		cursor: "pointer",
-		background: "transparent",
-		color: "inherit",
-	} as const;
 	return (
 		<aside
 			aria-label={text[0]}
-			style={{
-				position: "fixed",
-				zIndex: 100,
-				bottom: 12,
-				right: 12,
-				maxWidth: "min(440px, calc(100vw - 24px))",
-				padding: open ? 18 : 0,
-				background: "#f4f0e8",
-				color: "#212121",
-				borderRadius: 6,
-				boxShadow: "0 2px 12px #0002",
-				fontSize: 14,
-			}}
+			className={open ? "consent consent-open" : "consent consent-closed"}
 		>
 			{open ? (
 				<>
-					<h2 style={{ fontSize: 18, marginBottom: 8 }}>{text[0]}</h2>
-					<p>{text[1]}</p>
-					<p style={{ margin: "8px 0" }}>
+					<p>
+						{text[1]}{" "}
 						<a
 							href="https://policies.google.com/privacy"
 							target="_blank"
@@ -271,34 +251,22 @@ export function AnalyticsConsent() {
 							Google Privacy
 						</a>
 					</p>
-					<div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-						<button
-							type="button"
-							style={button}
-							onClick={() => choose("granted")}
-						>
+					<div className="consent-actions">
+						<button type="button" onClick={() => choose("granted")}>
 							{text[2]}
 						</button>
-						<button
-							type="button"
-							style={button}
-							onClick={() => choose("denied")}
-						>
+						<button type="button" onClick={() => choose("denied")}>
 							{text[3]}
 						</button>
 						{choice && (
-							<button
-								type="button"
-								style={button}
-								onClick={() => setOpen(false)}
-							>
+							<button type="button" onClick={() => setOpen(false)}>
 								{text[5]}
 							</button>
 						)}
 					</div>
 				</>
 			) : (
-				<button type="button" style={button} onClick={() => setOpen(true)}>
+				<button type="button" onClick={() => setOpen(true)}>
 					{text[4]}
 				</button>
 			)}
