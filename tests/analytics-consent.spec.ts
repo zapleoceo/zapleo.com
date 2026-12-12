@@ -111,7 +111,7 @@ test("SPA routes disable collection outside the allowlist", async ({
 		.getByRole("button", { name: "Allow analytics", exact: true })
 		.click();
 	await page.evaluate(() => {
-		history.pushState({}, "", "/ai-dima/?private=secret");
+		history.pushState({}, "", "/private-area/?private=secret");
 	});
 	await expect
 		.poll(() =>
@@ -124,7 +124,7 @@ test("SPA routes disable collection outside the allowlist", async ({
 		)
 		.toBe(true);
 	await page.evaluate(() => {
-		history.pushState({}, "", "/about/?private=secret");
+		history.pushState({}, "", "/revenue-recovery/?private=secret");
 	});
 	await expect
 		.poll(() =>
@@ -142,7 +142,7 @@ test("SPA routes disable collection outside the allowlist", async ({
 			.filter((x) => x[0] === "event"),
 	);
 	expect(events.filter((x) => x[1] === "page_view")).toHaveLength(2);
-	expect(JSON.stringify(events)).not.toMatch(/secret|ai-dima/);
+	expect(JSON.stringify(events)).not.toMatch(/secret|private-area/);
 });
 
 for (const mode of ["clear", "expired"] as const) {
@@ -163,7 +163,7 @@ for (const mode of ["clear", "expired"] as const) {
 			await other.route("https://www.googletagmanager.com/**", (route) =>
 				route.abort(),
 			);
-			await other.goto("/ai-dima/");
+			await other.goto("/revenue-recovery/");
 			await other.evaluate(() => localStorage.clear());
 			await other.close();
 		} else {

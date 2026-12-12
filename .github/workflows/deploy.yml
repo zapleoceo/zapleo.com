@@ -45,7 +45,6 @@ jobs:
 
       - name: Lint (Biome)
         run: pnpm exec biome check . --reporter=github
-        continue-on-error: true
 
       - name: Typecheck
         run: pnpm exec tsc --noEmit

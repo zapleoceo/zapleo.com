@@ -1,27 +1,21 @@
-import type { Locale } from '@/i18n/config';
-import { HTML_LANG } from '@/i18n/config';
-import LangPatcher from '@/components/lang-patcher';
+import { notFound } from "next/navigation";
+import { RootDocument } from "@/components/root-document";
+import { isLocale, PREFIXED_LOCALES } from "@/i18n/config";
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
-  // EN is the default locale at root — only non-EN locales get the [locale] prefix
-  return [{ locale: 'uk' }, { locale: 'ru' }, { locale: 'id' }];
+	return PREFIXED_LOCALES.map((locale) => ({ locale }));
 }
 
 export default async function LocaleLayout({
-  children,
-  params,
+	children,
+	params,
 }: {
-  children: React.ReactNode;
-  params: Promise<{ locale: string }>;
+	children: React.ReactNode;
+	params: Promise<{ locale: string }>;
 }) {
-  const { locale } = await params;
-  const lang = HTML_LANG[locale as Locale] ?? 'en';
-
-  return (
-    <>
-      {/* Patches document.documentElement.lang after hydration */}
-      <LangPatcher lang={lang} />
-      {children}
-    </>
-  );
+	const { locale } = await params;
+	if (!isLocale(locale)) notFound();
+	return <RootDocument locale={locale}>{children}</RootDocument>;
 }

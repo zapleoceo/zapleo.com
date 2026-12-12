@@ -1,3 +1,5 @@
+> Superseded on 2026-12-12: positioning, structure and copy rules are now in the [README](../README.md). Kept for history.
+
 # Zapleo: client-acquisition plan
 
 ## Positioning

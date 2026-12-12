@@ -1,3 +1,5 @@
+> Superseded on 2026-12-12: positioning, structure and copy rules are now in the [README](../README.md). Kept for history.
+
 # zapleo.com — Specification (2026 rebuild)
 
 > Personal brand of **Dmitriy Zaporozhets** — Ukrainian-born tech operator, ex-agency owner (Dnipro, 2010-2022), current Branch Director @ IT STEP Academy Jakarta, AI-augmented creator launching Vibe Coding in Indonesia.

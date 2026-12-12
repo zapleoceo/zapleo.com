@@ -1,75 +1,68 @@
-/**
- * Shared site identity and service schema.
- * Only stable, publicly supported identity and service facts belong here.
- */
-export function JsonLd() {
-  const data = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'Person',
-        '@id': 'https://zapleo.com/#person',
-        name: 'Dmitriy Zaporozhets',
-        url: 'https://zapleo.com',
-        description:
-          'AI integrator and business operator. Founder of Zapleo and former branch director of IT STEP Academy Jakarta.',
-        jobTitle: 'Founder, AI integration',
-        worksFor: { '@id': 'https://zapleo.com/#organization' },
-        knowsAbout: [
-          'Software engineering',
-          'Web development',
-          'Conversational AI',
-          'AI sales automation',
-          'Project management',
-          'EdTech',
-          'Business operations automation',
-        ],
-        sameAs: [
-          'https://www.linkedin.com/in/dmitriy-zaporozhets-83b15375/',
-          'https://github.com/zapleo',
-          'https://www.instagram.com/ai_dimaz/',
-        ],
-      },
-      {
-        '@type': 'Organization',
-        '@id': 'https://zapleo.com/#organization',
-        name: 'Zapleo',
-        alternateName: 'Zapleo Soft',
-        url: 'https://zapleo.com',
-        founder: { '@id': 'https://zapleo.com/#person' },
-      },
-      {
-        '@type': 'Service',
-        '@id': 'https://zapleo.com/#revenue-recovery-service',
-        name: 'Revenue Recovery Sprint',
-        description: 'Ten-business-day diagnostic of one inbound sales funnel across source, CRM, calls, messages and handoffs. Delivers a measured loss map and a first-fix blueprint.',
-        url: 'https://zapleo.com/revenue-recovery/',
-        provider: { '@id': 'https://zapleo.com/#person' },
-        serviceType: 'Sales funnel diagnostic and AI integration planning',
-        areaServed: ['Southeast Asia', 'Ukraine', 'Global'],
-        availableChannel: {
-          '@type': 'ServiceChannel',
-          serviceUrl: 'https://zapleo.com/contact/',
-          contactType: 'sales',
-        },
-      },
-      {
-        '@type': 'WebSite',
-        '@id': 'https://zapleo.com/#website',
-        url: 'https://zapleo.com',
-        name: 'zapleo',
-        description:
-          'Dmitriy Zaporozhets builds and tests AI systems inside live business operations.',
-        publisher: { '@id': 'https://zapleo.com/#person' },
-        inLanguage: ['en', 'uk', 'ru', 'id'],
-      },
-    ],
-  };
+import { GITHUB_URL, LINKEDIN_URL } from "@/content/contacts";
+import { HOME_COPY } from "@/content/home";
+import { LOCALES } from "@/i18n/config";
+import { SITE } from "@/i18n/seo";
 
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
-    />
-  );
+const PERSON_ID = `${SITE}/#person`;
+
+/** Shared identity and service schema. Only stable, supportable facts belong here. */
+export function JsonLd() {
+	const data = {
+		"@context": "https://schema.org",
+		"@graph": [
+			{
+				"@type": "Person",
+				"@id": PERSON_ID,
+				name: "Dmitriy Zaporozhets",
+				url: SITE,
+				jobTitle: "AI systems architect and AI lead",
+				description: HOME_COPY.en.meta.description,
+				knowsAbout: [
+					"AI agents",
+					"LLM infrastructure",
+					"AI memory and retrieval",
+					"Product management",
+					"ERP",
+					"Sales automation",
+				],
+				sameAs: [
+					LINKEDIN_URL,
+					GITHUB_URL,
+					"https://www.instagram.com/ai_dimaz/",
+				],
+			},
+			{
+				"@type": "ProfessionalService",
+				"@id": `${SITE}/#service`,
+				name: "Zapleo",
+				url: SITE,
+				founder: { "@id": PERSON_ID },
+				areaServed: "Worldwide",
+				hasOfferCatalog: {
+					"@type": "OfferCatalog",
+					name: HOME_COPY.en.formats.title,
+					itemListElement: HOME_COPY.en.formats.items.map((format) => ({
+						"@type": "Offer",
+						name: format.name,
+						description: `${format.price}, ${format.term}. ${format.body}`,
+					})),
+				},
+			},
+			{
+				"@type": "WebSite",
+				"@id": `${SITE}/#website`,
+				url: SITE,
+				name: "zapleo",
+				publisher: { "@id": PERSON_ID },
+				inLanguage: LOCALES,
+			},
+		],
+	};
+	return (
+		<script
+			type="application/ld+json"
+			// biome-ignore lint/security/noDangerouslySetInnerHtml: static build-time JSON from our own content
+			dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+		/>
+	);
 }
