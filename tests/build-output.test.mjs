@@ -90,7 +90,8 @@ test("the privacy policy is published in every language and linked from home", (
 	for (const prefix of ["", "ru/", "uk/"]) {
 		const html = readFileSync(join(OUT, prefix, "privacy/index.html"), "utf8");
 		assert.match(html, /gmail\.readonly/);
-		assert.match(html, /Limited Use/);
+		// Not claimed until the AI providers are confirmed not to train on inputs.
+		assert.doesNotMatch(html, /Limited Use/);
 		assert.match(html, /myaccount\.google\.com\/permissions/);
 		assert.ok(
 			readFileSync(join(OUT, prefix, "index.html"), "utf8").includes(
