@@ -6,7 +6,8 @@ import {
 	WHATSAPP_URL,
 } from "@/content/contacts";
 import { HOME_COPY } from "@/content/home";
-import type { Locale } from "@/i18n/config";
+import { PRIVACY_COPY } from "@/content/privacy";
+import { type Locale, localePath } from "@/i18n/config";
 
 const LINKS = [
 	["Telegram", TELEGRAM_URL],
@@ -21,6 +22,11 @@ export function SiteFooter({ locale }: { locale: Locale }) {
 			<div className="wrap footer-row">
 				<p>zapleo · {HOME_COPY[locale].footer.tagline}</p>
 				<ul>
+					<li>
+						<a href={localePath(locale, "privacy")}>
+							{PRIVACY_COPY[locale].link}
+						</a>
+					</li>
 					<li>
 						<a href={`mailto:${EMAIL}`}>{EMAIL}</a>
 					</li>

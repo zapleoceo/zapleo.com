@@ -7,6 +7,9 @@ const PAGES = [
 	"/revenue-recovery/",
 	"/ru/revenue-recovery/",
 	"/uk/revenue-recovery/",
+	"/privacy/",
+	"/ru/privacy/",
+	"/uk/privacy/",
 ];
 
 for (const width of [375, 768, 1280]) {
