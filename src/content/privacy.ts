@@ -48,14 +48,8 @@ export const PRIVACY_COPY: Record<Locale, PrivacyCopy> = {
 			{
 				title: "Sharing",
 				body: [
-					"Message text is sent to third-party AI model providers through their APIs, only to classify, index and search the archive and to answer the owner's questions. Data also resides with the server hosting provider.",
+					"Message text is sent to third-party AI model providers through their APIs, solely for the owner's functions: to classify, index and search the archive and to answer the owner's questions. Data also resides with the server hosting provider.",
 					"Google user data is not sold, not used for advertising and not transferred to anyone else, unless the law requires it.",
-				],
-			},
-			{
-				title: "Google API Limited Use",
-				body: [
-					"vera's use and transfer of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements.",
 				],
 			},
 			{
@@ -107,14 +101,8 @@ export const PRIVACY_COPY: Record<Locale, PrivacyCopy> = {
 			{
 				title: "Передача данных",
 				body: [
-					"Текст писем передаётся сторонним поставщикам ИИ-моделей через их API — только чтобы разбирать, индексировать и искать по архиву и отвечать на вопросы владельца. Данные также находятся у хостинг-провайдера сервера.",
+					"Текст писем передаётся сторонним поставщикам ИИ-моделей через их API — исключительно для функций владельца: разбор, индексация, поиск по архиву и ответы на его вопросы. Данные также находятся у хостинг-провайдера сервера.",
 					"Данные Google не продаются, не используются для рекламы и никому больше не передаются, если этого не требует закон.",
-				],
-			},
-			{
-				title: "Google API Limited Use",
-				body: [
-					"Использование и передача информации, полученной через Google API, соответствуют Google API Services User Data Policy, включая требования Limited Use.",
 				],
 			},
 			{
@@ -166,14 +154,8 @@ export const PRIVACY_COPY: Record<Locale, PrivacyCopy> = {
 			{
 				title: "Передавання даних",
 				body: [
-					"Текст листів передається стороннім постачальникам ШІ-моделей через їхні API — лише щоб розбирати, індексувати й шукати в архіві та відповідати на запитання власника. Дані також перебувають у хостинг-провайдера сервера.",
+					"Текст листів передається стороннім постачальникам ШІ-моделей через їхні API — виключно для функцій власника: розбір, індексація, пошук в архіві та відповіді на його запитання. Дані також перебувають у хостинг-провайдера сервера.",
 					"Дані Google не продаються, не використовуються для реклами й нікому іншому не передаються, якщо цього не вимагає закон.",
-				],
-			},
-			{
-				title: "Google API Limited Use",
-				body: [
-					"Використання та передавання інформації, отриманої через Google API, відповідають Google API Services User Data Policy, зокрема вимогам Limited Use.",
 				],
 			},
 			{
