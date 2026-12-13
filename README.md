@@ -30,6 +30,7 @@ src/app/(en)/, src/app/[locale]/   one root layout per language, so <html lang> 
 src/app/global-not-found.tsx       404 page
 src/content/home.{en,ru,uk}.ts     all home page text (type: src/content/types.ts)
 src/content/recovery.ts            /revenue-recovery/ text
+src/content/privacy.ts             /privacy/ text (required by the Google OAuth consent screen of "vera")
 src/components/                    header, footer, home sections, analytics consent, JSON-LD
 scripts/redirects.mjs              retired URLs -> meta-refresh pages, runs after `next build`
 scripts/og.mjs                     regenerates public/og.png

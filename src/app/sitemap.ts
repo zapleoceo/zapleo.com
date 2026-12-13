@@ -4,7 +4,7 @@ import { hreflang, SITE } from "@/i18n/seo";
 
 export const dynamic = "force-static";
 
-const ROUTES = ["", "revenue-recovery"];
+const ROUTES = ["", "revenue-recovery", "privacy"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
 	return ROUTES.flatMap((route) =>

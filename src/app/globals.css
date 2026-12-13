@@ -458,3 +458,8 @@ a:hover {
 		font-size: 24px;
 	}
 }
+
+/* The long Russian and Ukrainian policy titles must not break mid-word on phones. */
+.legal h1 {
+	font-size: clamp(28px, 5vw, 48px);
+}

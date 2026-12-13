@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { HOME_COPY } from "@/content/home";
+import { PRIVACY_COPY } from "@/content/privacy";
 import { RECOVERY_COPY } from "@/content/recovery";
 import type { Locale } from "./config";
 import { alternates, SITE } from "./seo";
@@ -62,4 +63,9 @@ export function recoveryMetadata(locale: Locale): Metadata {
 		`${eyebrow} · zapleo`,
 		intro,
 	);
+}
+
+export function privacyMetadata(locale: Locale): Metadata {
+	const { title, description } = PRIVACY_COPY[locale];
+	return buildMetadata(locale, "privacy", `${title} · zapleo`, description);
 }
