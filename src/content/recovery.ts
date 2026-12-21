@@ -89,7 +89,7 @@ export const RECOVERY_COPY = {
 			],
 			proofTitle: "Why I can do this",
 			proofBody:
-				"At a service business, I reviewed a CRM report covering 1,956 calls, measured reply times across 10,879 answered incoming messages over 60 days, raised ad-to-lead attribution from 45.2% to 93.6%, and connected an AI sales agent to CRM events. Those are past project facts; they do not predict your result.",
+				"For a service business I traced enquiries from ads to the CRM, reviewed calls and measured response times for messages that received a reply. On one sample of 1,315 records, links alone identified the ad for 45.2%. Adding image matching identified it for 93.6%. This comparison measured attribution coverage. It did not measure sales growth.",
 			termsTitle: "A bounded engagement",
 			terms: [
 				"One funnel, one CRM, one primary messaging or call channel, up to 30 days of history.",
@@ -168,7 +168,7 @@ export const RECOVERY_COPY = {
 			],
 			proofTitle: "Мій досвід",
 			proofBody:
-				"У сервісному бізнесі я розібрав звіт CRM про 1 956 дзвінків, виміряв час відповіді на 10 879 вхідних повідомлень за 60 днів, підвищив прив’язку реклами до лідів із 45,2% до 93,6% і підключив ШІ-агента з продажів до подій CRM. Це факти минулого проєкту; вони не прогнозують ваш результат.",
+				"У сервісній компанії я перевірив шлях від реклами до CRM, проаналізував дзвінки й виміряв час очікування для повідомлень, на які надійшла відповідь. На одній вибірці з 1 315 записів вдалося визначити джерело для 45,2% за посиланням і для 93,6% за посиланням і зображенням. Це частка записів із відомим джерелом. Зростання виторгу тут не вимірювали.",
 			termsTitle: "Чіткі межі",
 			terms: [
 				"Одна воронка, одна CRM, один основний канал, до 30 днів історії.",
@@ -247,7 +247,7 @@ export const RECOVERY_COPY = {
 			],
 			proofTitle: "Мой опыт",
 			proofBody:
-				"В сервисном бизнесе я разобрал отчёт CRM по 1 956 звонкам, измерил время ответа на 10 879 входящих сообщений за 60 дней, поднял привязку рекламы к заявкам с 45,2% до 93,6% и подключил ИИ-агента продаж к событиям CRM. Это факты прошлого проекта; они не прогнозируют ваш результат.",
+				"В сервисной компании я проверил путь от рекламы до CRM, разобрал звонки и измерил время ожидания для сообщений, получивших ответ. На одной выборке из 1 315 записей удалось установить источник для 45,2% по ссылке и для 93,6% по ссылке и изображению. Это доля записей с известным источником. Рост выручки в этом сравнении не измерялся.",
 			termsTitle: "Чёткие границы",
 			terms: [
 				"Одна воронка, одна CRM, один основной канал, до 30 дней истории.",

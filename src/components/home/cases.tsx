@@ -9,25 +9,21 @@ function CaseCard({
 }) {
 	return (
 		<article className="case" id={`case-${item.id}`}>
-			<p className="case-metric">
-				<strong>{item.metric}</strong>
-				<span>{item.metricLabel}</span>
-			</p>
-			<h3>{item.title}</h3>
+			<p className="case-stage">{item.stage}</p>
+			<h3 id={item.id === "memory" ? "case-office" : undefined}>
+				{item.title}
+			</h3>
 			<p className="case-role">{item.role}</p>
-			<p>
-				<span className="label">{labels.task}. </span>
-				{item.task}
-			</p>
+			<p className="case-result">{item.result}</p>
 			<details>
 				<summary>{labels.more}</summary>
 				<p>
-					<span className="label">{labels.solution}. </span>
-					{item.solution}
+					<span className="label">{labels.task}. </span>
+					{item.task}
 				</p>
 				<p>
-					<span className="label">{labels.result}. </span>
-					{item.result}
+					<span className="label">{labels.solution}. </span>
+					{item.solution}
 				</p>
 				{item.link && (
 					<p>
@@ -53,7 +49,6 @@ export function Cases({ copy }: { copy: HomeCopy }) {
 						<CaseCard key={item.id} item={item} labels={cases.labels} />
 					))}
 				</div>
-				<p className="note">{cases.also}</p>
 			</div>
 		</section>
 	);

@@ -15,9 +15,11 @@ export function JsonLd() {
 				"@id": PERSON_ID,
 				name: "Dmitriy Zaporozhets",
 				url: SITE,
-				jobTitle: "AI systems architect and AI lead",
+				jobTitle: "AI Implementation Lead",
 				description: HOME_COPY.en.meta.description,
 				knowsAbout: [
+					"AI systems architecture",
+					"AI response verification",
 					"AI agents",
 					"LLM infrastructure",
 					"AI memory and retrieval",

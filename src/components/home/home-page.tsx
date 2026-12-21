@@ -13,9 +13,9 @@ export function HomePage({ locale }: { locale: Locale }) {
 		<>
 			<SiteHeader locale={locale} />
 			<main>
-				<Hero copy={copy} />
-				<Problems copy={copy} />
+				<Hero copy={copy} locale={locale} />
 				<Cases copy={copy} />
+				<Problems copy={copy} />
 				<Process copy={copy} />
 				<Formats copy={copy} locale={locale} />
 				<About copy={copy} />

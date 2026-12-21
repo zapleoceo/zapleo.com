@@ -65,6 +65,25 @@ test("each language page has its own lang, canonical and six cases", () => {
 	}
 });
 
+test("site metadata, sales proof and AI summary agree across locales", () => {
+	for (const prefix of ["", "ru/", "uk/"]) {
+		const home = readFileSync(join(OUT, prefix, "index.html"), "utf8");
+		assert.match(home, /AI Implementation Lead/);
+		for (const text of [
+			home,
+			readFileSync(join(OUT, prefix, "revenue-recovery/index.html"), "utf8"),
+			readFileSync(join(OUT, "llms.txt"), "utf8"),
+		]) {
+			assert.match(text, /1[ ,]315/);
+			assert.match(text, /93[.,]6\s*%/);
+			assert.doesNotMatch(
+				text,
+				/1[ ,]335|1[ ,]956|\$122\b|8[ ,]700\+|97%|\b2010\b/,
+			);
+		}
+	}
+});
+
 test("every retired URL redirects to a page that exists", () => {
 	for (const [from, target] of redirects()) {
 		assert.match(

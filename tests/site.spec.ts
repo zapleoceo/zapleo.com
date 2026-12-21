@@ -41,16 +41,14 @@ for (const width of [375, 768, 1280]) {
 	});
 }
 
-test("mobile first screen shows the headline and Telegram button above the consent strip", async ({
-	page,
-}) => {
+test("both mobile paths stay above the consent strip", async ({ page }) => {
 	await page.setViewportSize({ width: 375, height: 812 });
 	for (const route of ["/", "/ru/", "/uk/"]) {
 		await page.goto(route);
 		const consent = page.locator(".consent");
 		await expect(consent).toBeVisible();
 		const banner = await consent.boundingBox();
-		const cta = await page.locator(".hero .button").first().boundingBox();
+		const cta = await page.locator(".hero .button").last().boundingBox();
 		if (!banner || !cta) throw new Error("missing layout boxes");
 		expect(banner.height, `${route} consent height`).toBeLessThanOrEqual(170);
 		expect(cta.y + cta.height, `${route} CTA hidden`).toBeLessThan(banner.y);
@@ -68,9 +66,10 @@ test("mobile home page stays short", async ({ page }) => {
 test("case details open and the contact links are real", async ({ page }) => {
 	await page.goto("/");
 	const first = page.locator(".case").first();
-	await expect(first.getByText("Result.")).toBeHidden();
+	await expect(first.locator(".case-result")).toBeVisible();
+	await expect(first.getByText("My contribution.")).toBeHidden();
 	await first.locator("summary").click();
-	await expect(first.getByText("Result.")).toBeVisible();
+	await expect(first.getByText("My contribution.")).toBeVisible();
 	await expect(
 		page.locator('#contact a[href="https://t.me/zapleosoft"]'),
 	).toBeVisible();
@@ -78,6 +77,52 @@ test("case details open and the contact links are real", async ({ page }) => {
 		page.locator('#contact a[href^="mailto:dima@zapleo.com?subject="]'),
 	).toBeVisible();
 });
+
+for (const prefix of ["/", "/ru/", "/uk/"]) {
+	test(`both offers, evidence and case stages work in ${prefix}`, async ({
+		page,
+	}) => {
+		await page.setViewportSize({ width: 375, height: 812 });
+		await page.goto(prefix);
+		await page.locator(".consent button").nth(1).click();
+		await expect(page.locator(".consent-closed")).toHaveCSS(
+			"position",
+			"static",
+		);
+		const bars = page.locator(".comparison dd:not(.bar)");
+		await expect(bars).toHaveText([/45[.,]2\s*%/, /93[.,]6\s*%/]);
+		await page.locator(".comparison a").click();
+		await expect(page).toHaveURL(/#case-sales$/);
+		const cards = page.locator(".case");
+		expect(
+			await cards.evaluateAll((items) => items.map((item) => item.id)),
+		).toEqual([
+			"case-sales",
+			"case-erp",
+			"case-quality",
+			"case-gateway",
+			"case-memory",
+			"case-characters",
+		]);
+		for (const card of await cards.all()) {
+			for (const part of [".case-stage", ".case-role", ".case-result"]) {
+				await expect(card.locator(part)).toBeVisible();
+			}
+		}
+		await expect(page.locator("#process")).toContainText("30");
+		await page.locator(".hero .button").last().click();
+		await expect(page).toHaveURL(/#contact$/);
+		await expect(
+			page.locator("#contact a.button[href^='mailto:']"),
+		).toBeInViewport();
+		await page.locator(".hero .button").first().click();
+		await expect(page).toHaveURL(
+			new URL(prefix + "revenue-recovery/", page.url()).href,
+		);
+		await expect(page.getByTestId("service-terms")).toContainText(/\$5[ ,]000/);
+		await expect(page.locator("main")).toContainText(/93[.,]6\s*%/);
+	});
+}
 
 test("language switch keeps the page", async ({ page }) => {
 	await page.goto("/revenue-recovery/");
