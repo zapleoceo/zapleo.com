@@ -3,10 +3,11 @@ import type { HomeCopy } from "./types";
 
 export const en: HomeCopy = {
 	meta: {
-		title: "Dmitriy Zaporozhets — AI systems architect and AI lead",
+		title: "Dmitriy Zaporozhets | AI Implementation Lead",
 		description:
-			"I put AI systems into production: agents, memory, LLM gateway and cost control, ERP products and sales automation. AI lead for companies of 30–500 people, remote.",
+			"I help sales and operations teams find lost leads, connect their CRM to calls and chats, and check how well AI works in day-to-day use.",
 	},
+
 	nav: {
 		cases: "Work",
 		process: "Process",
@@ -16,155 +17,153 @@ export const en: HomeCopy = {
 		language: "Language",
 	},
 	hero: {
-		eyebrow: "Dmitriy Zaporozhets · AI systems architect · AI lead",
-		title: "I put AI systems into production, not just into demos.",
-		lead: "I run AI programmes for operating companies of 30–500 people: agents, memory and cost control, the team that builds them, and the step into a real working process.",
-		ctaTelegram: "Message me on Telegram",
-		ctaDescribe: "Describe your problem",
-		reply: "I usually reply within 24 hours. Remote, worldwide.",
+		eyebrow: "Dmitriy Zaporozhets · AI Implementation Lead",
+		title: "I bring AI into sales and operations",
+		lead: "I find where leads get lost and where work slows down. I connect your CRM to calls and chats, train the team and measure what changes.",
+		sales: "Find lost leads",
+		implementation: "Discuss AI implementation",
+		reply: "Remote, worldwide. For companies with 30–500 people.",
 	},
-	metrics: [
-		{
-			value: "100+",
-			label: "branches in the ERP network I run the product for",
-		},
-		{ value: "580k+", label: "events searchable in the memory system I built" },
-		{ value: "8,700+", label: "AI agent tasks in 14 days, 97% completed" },
-		{ value: "2010", label: "building digital products since" },
-	],
+
+	comparison: {
+		caption: "How often could we identify the ad behind an enquiry?",
+		linkOnly: "Link alone",
+		both: "Link and image",
+		context:
+			"In a sample of 1,315 records, image matching identified the ad for 636 additional records.",
+		details: "See how the methods compare",
+	},
 	problems: {
-		title: "What I fix",
+		title: "Where we can start",
 		items: [
 			{
-				title: "AI never left the pilot",
-				body: "Demos exist, the process has not changed. I take one system into daily use, with checks and people where judgement is needed.",
+				title: "Leads slip through",
+				body: "I trace enquiries from the ad to the first reply and identify handoffs where nobody takes ownership.",
 			},
 			{
-				title: "AI spend is out of control",
-				body: "Every tool has its own keys, limits and bill. I put one gateway in front, with quotas, failover and a cost for every call.",
+				title: "The pilot has stalled",
+				body: "We choose one task, name the person responsible and work through exceptions with the team.",
 			},
 			{
-				title: "Operations run on manual routine",
-				body: "Spreadsheets, copy-paste, late reports. I connect the systems, automate the hand-offs and keep the decisions with people.",
+				title: "Reports take hours",
+				body: "I connect the systems and set up checks against source records. Your team sees which figures need review.",
 			},
 			{
-				title: "Leads get lost",
-				body: "Between ad, chat, call and CRM. I trace the funnel end to end and add an AI agent with a clean hand-over to your team.",
+				title: "AI bills keep growing",
+				body: "I set spending limits by project and track the cost of each call. We then check the total against the provider’s bill.",
 			},
 		],
 	},
+
 	cases: {
-		title: "Six systems I built or lead",
-		note: "Client and employer names are left out. Numbers describe the work, not a promise about yours.",
+		title: "What changed in practice",
+		note: "Each example shows my role and how far the work progressed. Clients and employers remain anonymous.",
 		labels: {
-			task: "Task",
-			solution: "Solution",
-			result: "Result",
-			more: "Solution and result",
+			task: "Problem",
+			solution: "My contribution",
+			more: "How it works",
 		},
 		items: [
 			{
+				id: "sales",
+				title: "Matching enquiries to ads",
+				role: "Analysis and implementation",
+				stage: "Verified on live data",
+				result:
+					"Links alone matched 595 of 1,315 records to an ad. Adding image matching brought coverage to 1,231 records.",
+				task: "The same ad had different links across placements. The original source disappeared from reports.",
+				solution:
+					"I checked which records matched an ad by link, then compared images for the remaining records. The 636 additional matches tell us more about attribution. The comparison did not measure sales growth.",
+			},
+			{
 				id: "erp",
-				title: "ERP for a network of branches",
+				title: "ERP for a branch network",
 				role: "Product lead",
-				metric: "100+",
-				metricLabel: "branches",
-				task: "Sales, learning and HR lived in separate systems with figures nobody trusted.",
-				solution:
-					"I lead the product: requirements, priorities and architecture of the CRM, HR and learning modules, the development team’s work, migration from the old systems and reconciliation of analytics with the CRM.",
+				stage: "Phased rollout",
 				result:
-					"Funnel analytics across 100+ branches is recalculated and checked against the CRM, so gaps are visible and get fixed. Modules are migrated and rolled out in stages.",
+					"For a network of 100+ branches, the team reconciles funnel figures with the CRM and checks for duplicates on repeat imports.",
+				task: "Sales, HR and training used separate systems. Reports disagreed on the same measures.",
+				solution:
+					"I set module priorities and acceptance criteria. The team migrates records in stages. We reconcile totals and spot-check deal histories together.",
 			},
 			{
-				id: "memory",
-				title: "A memory for all working correspondence",
-				role: "Architect and builder",
-				metric: "1–4 s",
-				metricLabel: "to find anything, with its source",
-				task: "Work knowledge was scattered across mail, chats, trackers and voice notes.",
-				solution:
-					"Sources are indexed into one store with people and their links; search works by meaning and by words; speech is transcribed locally on an NPU.",
+				id: "quality",
+				title: "Checking AI reports",
+				role: "Verification rules and acceptance testing",
+				stage: "Tested in staging",
 				result:
-					"580,000+ events and 13,000+ people and organisations in the graph. Answers in 1–4 seconds, each with a link to the source.",
-			},
-			{
-				id: "office",
-				title: "A task office for AI agents",
-				role: "Architect and builder",
-				metric: "270+",
-				metricLabel: "tasks in two months",
-				task: "Parallel agents duplicated each other and lost tasks.",
+					"When a city has no salary data, the assistant labels the estimate as national.",
+				task: "A report could assign a national figure to a city or include an unsupported number.",
 				solution:
-					"A shared room and task registry: leases with fencing tokens, a dispatcher, deadlines, hand-offs, confirmed completion and questions back to a person.",
-				result:
-					"270+ tasks and 8,000+ agent messages in two months. Every task has an owner, a status and a history.",
+					"I defined how to check numbers and links against the source. A mismatch triggers a second attempt. The system drops claims that still lack evidence.",
 			},
 			{
 				id: "gateway",
-				title: "One gateway for every LLM provider",
-				role: "Architect and builder",
-				metric: "12",
-				metricLabel: "providers behind one entry point",
-				task: "Every service had its own keys, limits and bill. Nobody could check the spend.",
-				solution:
-					"Keys and subscriptions in one place, per-project quotas, dead keys taken out of rotation, an estimated cost on every call, reconciled with invoices.",
+				title: "AI spend controls",
+				role: "Systems architect",
+				stage: "In production",
 				result:
-					"16,000+ successful calls and 8,700+ agent tasks in 14 days. Reconciliation caught a $122 gap against a provider invoice.",
-				link: { label: "Source on GitHub", href: AIBROKER_URL },
+					"Checking a provider invoice revealed charges for requests that had timed out.",
+				task: "A provider could charge for a request even when the application received no answer.",
+				solution:
+					"I routed model access through AIbroker, set project limits and added per-call tracking. The team can now trace costs back to individual requests.",
+				link: {
+					label: "AIbroker source on GitHub",
+					href: AIBROKER_URL,
+				},
+			},
+			{
+				id: "memory",
+				title: "Memory and tasks for AI agents",
+				role: "Systems architect",
+				stage: "In daily use",
+				result:
+					"Search results link to original messages. Every task has an owner, a status and a handoff history.",
+				task: "Decisions were buried in conversations. Agents sometimes picked up the same task.",
+				solution:
+					"I connected search across mail, chats and voice notes to a shared task log. One agent claims a task for a limited time and hands the result over for review.",
 			},
 			{
 				id: "characters",
-				title: "AI characters with voice and memory",
-				role: "Architect and builder",
-				metric: "Voice",
-				metricLabel: "calls that remember past talks",
-				task: "A companion that remembers a person and speaks aloud.",
-				solution:
-					"Characters in Telegram with personality, day-by-day and week-by-week memory, text, voice messages and live calls; every model call is logged.",
+				title: "Voice and chat characters",
+				role: "Systems architect",
+				stage: "In production",
 				result:
-					"Three characters run in production and hold text and voice conversations that build on what was said before.",
-			},
-			{
-				id: "sales",
-				title: "Sales and e-commerce automation",
-				role: "Audit and implementation",
-				metric: "45→94%",
-				metricLabel: "leads with a known source",
-				task: "Paid leads vanished unanswered; cafés and shops needed order bots.",
+					"Characters pick up a conversation across chat and calls using details from earlier exchanges.",
+				task: "People had to repeat themselves when switching from messages to a call.",
 				solution:
-					"Ad-to-lead attribution, a review of 1,956 calls, an AI sales agent on Instagram and WhatsApp with hand-over to a manager and checks on every claim; sites and bots for cafés and online shops.",
-				result:
-					"Attribution rose from 45.2% to 93.6% of 1,335 ad leads. About 40% of calls never connected: the loss was located. The agent handled about 80 conversations a day. Analysis finds the loss; it does not raise sales by itself.",
+					"I connected text, voice notes and calls to a shared conversation history that carries across sessions.",
 			},
 		],
-		also: "Also built: a collector that turned 800,000+ chat messages into 200,000+ structured listings, plus sites, bots and reporting.",
 	},
+
 	process: {
-		title: "How I work",
+		title: "How I lead a rollout",
 		steps: [
 			{
-				name: "Discovery",
-				body: "One to two weeks. I trace the process and the money and find where time and revenue leak.",
+				name: "Trace the work",
+				body: "The process owner and I agree on a measure and record the baseline.",
 			},
 			{
-				name: "Written boundaries",
-				body: "What we automate, what stays with people, how we measure success.",
+				name: "Agree on limits",
+				body: "We define what AI can do, who checks its answers and when a person steps in.",
 			},
 			{
-				name: "Build and launch",
-				body: "Architecture, team or agents, release into the real process, checks on what the AI claims.",
+				name: "Launch and train",
+				body: "We work through real enquiries and exceptions. I show the team how to spot and correct mistakes.",
 			},
 			{
-				name: "Run and report",
-				body: "Quality, spend and incidents, with a short report every week.",
+				name: "Review after 30 days",
+				body: "With ongoing support, we check team adoption, unanswered leads and AI errors. I send a short report each week.",
 			},
 		],
 		limit:
-			"I do not automate what you cannot check: money decisions, promises to customers and irreversible actions keep a person in the loop.",
+			"People retain control over financial decisions, commitments to customers and irreversible actions.",
 	},
+
 	formats: {
 		title: "Engagements and price range",
-		note: "Indicative ranges. The exact price follows discovery, with the scope written down before we start. I guarantee measurement and transparency, not revenue growth.",
+		note: "Prices are indicative. We agree on the scope and price in writing before starting. Revenue growth is not guaranteed.",
 		items: [
 			{
 				name: "AI diagnosis",
@@ -190,13 +189,14 @@ export const en: HomeCopy = {
 	about: {
 		title: "About me",
 		paragraphs: [
-			"For 16 years I have worked between business problems and the teams that solve them. In 2010 I founded a web and mobile development company serving clients in the US and Europe.",
-			"Since then I have carried the P&L of a service branch, led an ERP product for a branch network and become co-owner of a restaurant. I build the AI systems I need myself and run my own work on them. Based in Nha Trang, Vietnam, working remotely.",
+			"In banking I worked on collections automation and coordinated mobile app development. I later founded a web and mobile studio serving clients in the US and Europe.",
+			"I ran a service branch and coached sales staff. Today I lead an ERP product for a branch network and co-own a restaurant. I take responsibility for AI architecture, team priorities and how we verify results. I work remotely from Nha Trang, Vietnam.",
 		],
 	},
+
 	contact: {
-		title: "Which process hurts the most?",
-		body: "Two or three sentences: what the business does, what is not working, what you have tried.",
+		title: "Let’s discuss your AI rollout",
+		body: "Tell me what you want to change, who owns the process and how you measure the result today.",
 		telegram: "Message me on Telegram",
 		email: "Email me",
 		reply: "I usually reply within 24 hours.",
@@ -204,5 +204,5 @@ export const en: HomeCopy = {
 		emailBody:
 			"Hi Dmitriy,\n\nOur business: \nWhat is not working: \nWhat we have tried: \n",
 	},
-	footer: { tagline: "AI systems that work in production." },
+	footer: { tagline: "AI implementation for sales and operations." },
 };

@@ -1,11 +1,8 @@
-export type Metric = { value: string; label: string };
-
 export type CaseStudy = {
 	id: string;
 	title: string;
 	role: string;
-	metric: string;
-	metricLabel: string;
+	stage: string;
 	task: string;
 	solution: string;
 	result: string;
@@ -34,11 +31,17 @@ export type HomeCopy = {
 		eyebrow: string;
 		title: string;
 		lead: string;
-		ctaTelegram: string;
-		ctaDescribe: string;
+		sales: string;
+		implementation: string;
 		reply: string;
 	};
-	metrics: readonly Metric[];
+	comparison: {
+		caption: string;
+		linkOnly: string;
+		both: string;
+		context: string;
+		details: string;
+	};
 	problems: {
 		title: string;
 		items: readonly { title: string; body: string }[];
@@ -46,9 +49,8 @@ export type HomeCopy = {
 	cases: {
 		title: string;
 		note: string;
-		labels: { task: string; solution: string; result: string; more: string };
+		labels: { task: string; solution: string; more: string };
 		items: readonly CaseStudy[];
-		also: string;
 	};
 	process: {
 		title: string;

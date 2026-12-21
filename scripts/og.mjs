@@ -1,4 +1,4 @@
-﻿// Regenerates public/og.png (link preview). Run: node scripts/og.mjs
+// Regenerates public/og.png (link preview). Run: node scripts/og.mjs
 import { chromium } from "@playwright/test";
 
 const html = `<!doctype html><meta charset="utf-8">
@@ -8,14 +8,14 @@ const html = `<!doctype html><meta charset="utf-8">
   .a{color:#ffad33;font-size:30px;font-weight:600}
   h1{font-size:72px;line-height:1.08;margin:24px 0 0;max-width:15em;letter-spacing:-.02em}
   .m{display:flex;gap:64px;border-top:1px solid #262a32;padding-top:32px}
-  .m b{display:block;font-size:52px}.m span{color:#a9a69f;font-size:22px}
+  .m b{display:block;font-size:34px}.m span{color:#a9a69f;font-size:22px}
 </style>
-<div><div class="a">Dmitriy Zaporozhets · AI systems architect · AI lead</div>
-<h1>I put AI systems into production, not just into demos.</h1></div>
+<div><div class="a">Dmitriy Zaporozhets · AI Implementation Lead</div>
+<h1>I bring AI into sales and operations</h1></div>
 <div class="m">
-  <div><b>100+</b><span>branches in ERP</span></div>
-  <div><b>580k+</b><span>events in AI memory</span></div>
-  <div><b>8,700+</b><span>agent tasks in 14 days</span></div>
+  <div><b>Sales</b><span>Funnel diagnosis</span></div>
+  <div><b>Systems</b><span>CRM and AI integration</span></div>
+  <div><b>Teams</b><span>Training and review</span></div>
   <div style="margin-left:auto;align-self:flex-end"><span>zapleo.com</span></div>
 </div>`;
 

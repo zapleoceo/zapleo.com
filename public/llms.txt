@@ -1,6 +1,6 @@
 # zapleo — Dmitriy Zaporozhets
 
-Dmitriy Zaporozhets is an AI systems architect and AI lead based in Nha Trang, Vietnam, working remotely. He puts AI systems into production: agents, memory and retrieval, LLM infrastructure with cost control, ERP products and sales automation. He founded Zapleo in 2010 and has 16 years between business problems and the teams that solve them.
+Dmitriy Zaporozhets is an AI Implementation Lead and systems architect based in Nha Trang, Vietnam. He works remotely with companies of 30–500 people, connecting sales and operations to CRM, messaging and AI tools. His background includes banking automation, running a web and mobile studio, branch operations and sales coaching. Rollouts include staff training. Ongoing support includes a 30-day review of adoption, missed leads and AI errors.
 
 ## Engagements (indicative ranges, scope written down before start)
 
@@ -12,14 +12,12 @@ Revenue growth is not guaranteed.
 
 ## Work (client and employer names are left out)
 
-- ERP for a network of 100+ branches: product lead for CRM, HR and learning modules.
-- Personal memory system: 580,000+ indexed events, answers in 1–4 seconds with sources.
-- Task office for AI agents: 270+ tasks and 8,000+ agent messages in two months.
-- LLM gateway: 12 providers, quotas and per-call cost accounting. Source: https://github.com/zapleoceo/AIbroker
-- AI characters in Telegram with voice calls and long-term memory.
-- Sales automation: lead-source attribution raised from 45.2% to 93.6% of 1,335 ad leads.
-
-Figures describe past work measured in 2026; they are not a forecast.
+- Sales attribution: links alone matched 595 of 1,315 records to ads (45.2%). Links plus images matched 1,231 (93.6%) in the same sample. The 636 extra matches measure attribution coverage, not additional sales.
+- ERP product lead for a network of 100+ branches. Modules roll out in stages. Network size does not imply deployment to every branch.
+- AI report verification tested in staging. Checks numbers and links against sources and removes unsupported claims after a retry.
+- AIbroker, a production gateway with project limits and per-call cost checks. Source: https://github.com/zapleoceo/AIbroker
+- Memory and task coordination in daily use, with source links and a record of handoffs.
+- Voice and chat characters in production with shared conversation history.
 
 ## Contact
 

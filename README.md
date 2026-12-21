@@ -1,7 +1,7 @@
 # zapleo.com
 
-Personal site of **Dmitriy Zaporozhets**: AI systems architect and AI lead. It sells that role, shows six
-pieces of work without naming clients or employers, and gives indicative price ranges.
+Personal site of **Dmitriy Zaporozhets**, AI Implementation Lead for sales and operations.
+Two paths lead to a sales funnel diagnosis or an implementation discussion.
 
 ## Rules for content
 
@@ -10,16 +10,17 @@ pieces of work without naming clients or employers, and gives indicative price r
 - **Numbers must be measured.** Each figure on the site has a source (see below). No source, no number.
 - Keep EN, RU and UK in step: the `HomeCopy` type makes a missing field a type error.
 
-| Figure | Source (measured 2026-12-12) |
+| Public statement | Scope and evidence |
 |---|---|
-| 100+ branches | branch scope of the ERP product's analytics and org structure |
-| 580k+ events, 13k+ people and organisations | memory system database |
-| 1–4 s search | measured latency of the memory search |
-| 8,700+ agent tasks in 14 days, 97% completed; 16,000+ successful calls | LLM gateway database |
-| 12 providers | active providers in the gateway |
-| 270+ tasks, 8,000+ agent messages | task office database, 2026-10-09 to 2026-12-12 |
-| 800k+ messages, 200k+ listings | listing collector database |
-| 45.2% → 93.6% (1,335 leads), 1,956 calls, ~80 conversations a day | past sales project, July–August 2026 |
+| 595 and 1,231 matches in 1,315 records | Same-sample comparison from the 2026 advertising attribution report. Link alone vs link and image. 636 additional matches. These are records, not sales or a time series. |
+| 100+ branches | Network size for the ERP product. Rollout is phased. |
+| Verification of AI reports | Staging checks of numbers, links and the geographical scope of salary estimates. |
+| AIbroker timeouts | Reconciliation of billed requests with internal tracking. See the public AIbroker architecture notes. |
+| 30-day review | Proposed work under ongoing support, not a historical adoption metric. |
+
+Keep the headline, case summaries, service proof, structured data, manifest, link preview
+and public/llms.txt aligned. Only publish measured operational figures with a clear
+period and definition. Never link to private project sources.
 
 Price ranges on the page are indicative and owned by Dmitriy.
 
