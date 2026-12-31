@@ -1,677 +1,677 @@
 {
-  "version": 1,
-  "task_id": "zapleo-paid-acquisition-research-campaign-20261231",
-  "project": "zapleo",
-  "artifact_type": "manual_build_specification_not_api_payload_or_import",
-  "account_drafts_created": false,
-  "publish_authorized": false,
-  "spend_authorized": false,
-  "account_id": null,
-  "account_currency": null,
-  "account_timezone": null,
-  "approved_geo": null,
-  "approved_total_limit": null,
-  "creation_gate": [
-    "verify personal account ownership and permissions",
-    "receive forecasts and actual available targeting",
-    "pass policy and consent review for any PII collection",
-    "fill budget/bids/dates/currency/timezone with PM",
-    "save paused/unpublished only and return IDs/screenshots; never publish"
-  ],
-  "campaign_variants": "mutually exclusive markets; activate only specifically approved variants after all gates",
-  "google_search": [
-    {
-      "status": "PAUSED",
-      "language": "en",
-      "networks": {
-        "google_search": true,
-        "search_partners": false,
-        "display": false
-      },
-      "location_option": "PRESENCE",
-      "devices": "all; inspect mobile path before activation",
-      "audience_lists": [],
-      "auto_apply_recommendations": false,
-      "broad_match": false,
-      "dynamic_search_ads": false,
-      "performance_max": false,
-      "auto_tagging_change": "none; do not enable identifiers before privacy gate",
-      "bidding": "Manual CPC only if confirmed available; otherwise return to PM before choosing another strategy",
-      "max_cpc_account_currency": null,
-      "daily_budget_account_currency": null,
-      "start_date": null,
-      "end_date": null,
-      "conversion_optimization": "not configured; contact clicks must not be primary lead conversions",
-      "schedule": "all days after receiver coverage confirmed; exact dates/timezone required before activation",
-      "name": "zp_20261231_uk_recovery_search",
-      "geo": "UK",
-      "offer": "recovery",
-      "href": "https://zapleo.com/revenue-recovery/",
-      "ad_groups": [
-        {
-          "name": "funnel_audit",
-          "keywords": [
-            {
-              "text": "sales funnel audit",
-              "match": "EXACT"
-            },
-            {
-              "text": "sales funnel audit",
-              "match": "PHRASE"
-            },
-            {
-              "text": "lead management audit",
-              "match": "EXACT"
-            },
-            {
-              "text": "lead management audit",
-              "match": "PHRASE"
-            },
-            {
-              "text": "revenue operations audit",
-              "match": "EXACT"
-            },
-            {
-              "text": "revenue operations audit",
-              "match": "PHRASE"
-            }
-          ],
-          "rsa": {
-            "headlines": [
-              "Find Lost Inbound Leads",
-              "CRM & Funnel Diagnosis",
-              "10 Business Days, $5,000",
-              "One Funnel. Clear Scope.",
-              "Map Your Lead Handoffs",
-              "Check Your Sprint Fit"
-            ],
-            "descriptions": [
-              "100+ inbound leads a month? Trace one funnel from ad source to CRM and first reply.",
-              "A loss map, opportunity model and first-fix blueprint. Implementation is separate.",
-              "One CRM, one main channel, up to 30 days of history. Lawful access required.",
-              "Fixed $5,000 diagnosis. Scope agreed before payment. Sales growth is not guaranteed."
-            ]
-          }
-        },
-        {
-          "name": "crm_audit",
-          "keywords": [
-            {
-              "text": "CRM audit service",
-              "match": "EXACT"
-            },
-            {
-              "text": "CRM audit service",
-              "match": "PHRASE"
-            },
-            {
-              "text": "CRM attribution audit",
-              "match": "EXACT"
-            },
-            {
-              "text": "CRM attribution audit",
-              "match": "PHRASE"
-            },
-            {
-              "text": "lead response audit",
-              "match": "EXACT"
-            },
-            {
-              "text": "lead response audit",
-              "match": "PHRASE"
-            }
-          ],
-          "rsa": {
-            "headlines": [
-              "Find Lost Inbound Leads",
-              "CRM & Funnel Diagnosis",
-              "10 Business Days, $5,000",
-              "One Funnel. Clear Scope.",
-              "Map Your Lead Handoffs",
-              "Check Your Sprint Fit"
-            ],
-            "descriptions": [
-              "100+ inbound leads a month? Trace one funnel from ad source to CRM and first reply.",
-              "A loss map, opportunity model and first-fix blueprint. Implementation is separate.",
-              "One CRM, one main channel, up to 30 days of history. Lawful access required.",
-              "Fixed $5,000 diagnosis. Scope agreed before payment. Sales growth is not guaranteed."
-            ]
-          }
-        }
-      ],
-      "negative_keywords_phrase": [
-        "jobs",
-        "job",
-        "salary",
-        "career",
-        "course",
-        "certification",
-        "training course",
-        "free",
-        "template",
-        "download",
-        "definition",
-        "what is",
-        "student",
-        "internship",
-        "credit recovery",
-        "debt collection"
-      ],
-      "utm": {
-        "source": "google",
-        "medium": "cpc",
-        "campaign": "zp_20261231_uk_recovery_search",
-        "content": "loss_map_a",
-        "term": "use ad group code from allowlist"
-      }
-    },
-    {
-      "status": "PAUSED",
-      "language": "en",
-      "networks": {
-        "google_search": true,
-        "search_partners": false,
-        "display": false
-      },
-      "location_option": "PRESENCE",
-      "devices": "all; inspect mobile path before activation",
-      "audience_lists": [],
-      "auto_apply_recommendations": false,
-      "broad_match": false,
-      "dynamic_search_ads": false,
-      "performance_max": false,
-      "auto_tagging_change": "none; do not enable identifiers before privacy gate",
-      "bidding": "Manual CPC only if confirmed available; otherwise return to PM before choosing another strategy",
-      "max_cpc_account_currency": null,
-      "daily_budget_account_currency": null,
-      "start_date": null,
-      "end_date": null,
-      "conversion_optimization": "not configured; contact clicks must not be primary lead conversions",
-      "schedule": "all days after receiver coverage confirmed; exact dates/timezone required before activation",
-      "name": "zp_20261231_sg_recovery_search",
-      "geo": "SG",
-      "offer": "recovery",
-      "href": "https://zapleo.com/revenue-recovery/",
-      "ad_groups": [
-        {
-          "name": "funnel_audit",
-          "keywords": [
-            {
-              "text": "sales funnel audit",
-              "match": "EXACT"
-            },
-            {
-              "text": "sales funnel audit",
-              "match": "PHRASE"
-            },
-            {
-              "text": "lead management audit",
-              "match": "EXACT"
-            },
-            {
-              "text": "lead management audit",
-              "match": "PHRASE"
-            },
-            {
-              "text": "revenue operations audit",
-              "match": "EXACT"
-            },
-            {
-              "text": "revenue operations audit",
-              "match": "PHRASE"
-            }
-          ],
-          "rsa": {
-            "headlines": [
-              "Find Lost Inbound Leads",
-              "CRM & Funnel Diagnosis",
-              "10 Business Days, $5,000",
-              "One Funnel. Clear Scope.",
-              "Map Your Lead Handoffs",
-              "Check Your Sprint Fit"
-            ],
-            "descriptions": [
-              "100+ inbound leads a month? Trace one funnel from ad source to CRM and first reply.",
-              "A loss map, opportunity model and first-fix blueprint. Implementation is separate.",
-              "One CRM, one main channel, up to 30 days of history. Lawful access required.",
-              "Fixed $5,000 diagnosis. Scope agreed before payment. Sales growth is not guaranteed."
-            ]
-          }
-        },
-        {
-          "name": "crm_audit",
-          "keywords": [
-            {
-              "text": "CRM audit service",
-              "match": "EXACT"
-            },
-            {
-              "text": "CRM audit service",
-              "match": "PHRASE"
-            },
-            {
-              "text": "CRM attribution audit",
-              "match": "EXACT"
-            },
-            {
-              "text": "CRM attribution audit",
-              "match": "PHRASE"
-            },
-            {
-              "text": "lead response audit",
-              "match": "EXACT"
-            },
-            {
-              "text": "lead response audit",
-              "match": "PHRASE"
-            }
-          ],
-          "rsa": {
-            "headlines": [
-              "Find Lost Inbound Leads",
-              "CRM & Funnel Diagnosis",
-              "10 Business Days, $5,000",
-              "One Funnel. Clear Scope.",
-              "Map Your Lead Handoffs",
-              "Check Your Sprint Fit"
-            ],
-            "descriptions": [
-              "100+ inbound leads a month? Trace one funnel from ad source to CRM and first reply.",
-              "A loss map, opportunity model and first-fix blueprint. Implementation is separate.",
-              "One CRM, one main channel, up to 30 days of history. Lawful access required.",
-              "Fixed $5,000 diagnosis. Scope agreed before payment. Sales growth is not guaranteed."
-            ]
-          }
-        }
-      ],
-      "negative_keywords_phrase": [
-        "jobs",
-        "job",
-        "salary",
-        "career",
-        "course",
-        "certification",
-        "training course",
-        "free",
-        "template",
-        "download",
-        "definition",
-        "what is",
-        "student",
-        "internship",
-        "credit recovery",
-        "debt collection"
-      ],
-      "utm": {
-        "source": "google",
-        "medium": "cpc",
-        "campaign": "zp_20261231_sg_recovery_search",
-        "content": "loss_map_a",
-        "term": "use ad group code from allowlist"
-      }
-    },
-    {
-      "status": "PAUSED",
-      "language": "en",
-      "networks": {
-        "google_search": true,
-        "search_partners": false,
-        "display": false
-      },
-      "location_option": "PRESENCE",
-      "devices": "all; inspect mobile path before activation",
-      "audience_lists": [],
-      "auto_apply_recommendations": false,
-      "broad_match": false,
-      "dynamic_search_ads": false,
-      "performance_max": false,
-      "auto_tagging_change": "none; do not enable identifiers before privacy gate",
-      "bidding": "Manual CPC only if confirmed available; otherwise return to PM before choosing another strategy",
-      "max_cpc_account_currency": null,
-      "daily_budget_account_currency": null,
-      "start_date": null,
-      "end_date": null,
-      "conversion_optimization": "not configured; contact clicks must not be primary lead conversions",
-      "schedule": "all days after receiver coverage confirmed; exact dates/timezone required before activation",
-      "name": "zp_20261231_au_recovery_search",
-      "geo": "AU",
-      "offer": "recovery",
-      "href": "https://zapleo.com/revenue-recovery/",
-      "ad_groups": [
-        {
-          "name": "funnel_audit",
-          "keywords": [
-            {
-              "text": "sales funnel audit",
-              "match": "EXACT"
-            },
-            {
-              "text": "sales funnel audit",
-              "match": "PHRASE"
-            },
-            {
-              "text": "lead management audit",
-              "match": "EXACT"
-            },
-            {
-              "text": "lead management audit",
-              "match": "PHRASE"
-            },
-            {
-              "text": "revenue operations audit",
-              "match": "EXACT"
-            },
-            {
-              "text": "revenue operations audit",
-              "match": "PHRASE"
-            }
-          ],
-          "rsa": {
-            "headlines": [
-              "Find Lost Inbound Leads",
-              "CRM & Funnel Diagnosis",
-              "10 Business Days, $5,000",
-              "One Funnel. Clear Scope.",
-              "Map Your Lead Handoffs",
-              "Check Your Sprint Fit"
-            ],
-            "descriptions": [
-              "100+ inbound leads a month? Trace one funnel from ad source to CRM and first reply.",
-              "A loss map, opportunity model and first-fix blueprint. Implementation is separate.",
-              "One CRM, one main channel, up to 30 days of history. Lawful access required.",
-              "Fixed $5,000 diagnosis. Scope agreed before payment. Sales growth is not guaranteed."
-            ]
-          }
-        },
-        {
-          "name": "crm_audit",
-          "keywords": [
-            {
-              "text": "CRM audit service",
-              "match": "EXACT"
-            },
-            {
-              "text": "CRM audit service",
-              "match": "PHRASE"
-            },
-            {
-              "text": "CRM attribution audit",
-              "match": "EXACT"
-            },
-            {
-              "text": "CRM attribution audit",
-              "match": "PHRASE"
-            },
-            {
-              "text": "lead response audit",
-              "match": "EXACT"
-            },
-            {
-              "text": "lead response audit",
-              "match": "PHRASE"
-            }
-          ],
-          "rsa": {
-            "headlines": [
-              "Find Lost Inbound Leads",
-              "CRM & Funnel Diagnosis",
-              "10 Business Days, $5,000",
-              "One Funnel. Clear Scope.",
-              "Map Your Lead Handoffs",
-              "Check Your Sprint Fit"
-            ],
-            "descriptions": [
-              "100+ inbound leads a month? Trace one funnel from ad source to CRM and first reply.",
-              "A loss map, opportunity model and first-fix blueprint. Implementation is separate.",
-              "One CRM, one main channel, up to 30 days of history. Lawful access required.",
-              "Fixed $5,000 diagnosis. Scope agreed before payment. Sales growth is not guaranteed."
-            ]
-          }
-        }
-      ],
-      "negative_keywords_phrase": [
-        "jobs",
-        "job",
-        "salary",
-        "career",
-        "course",
-        "certification",
-        "training course",
-        "free",
-        "template",
-        "download",
-        "definition",
-        "what is",
-        "student",
-        "internship",
-        "credit recovery",
-        "debt collection"
-      ],
-      "utm": {
-        "source": "google",
-        "medium": "cpc",
-        "campaign": "zp_20261231_au_recovery_search",
-        "content": "loss_map_a",
-        "term": "use ad group code from allowlist"
-      }
-    },
-    {
-      "status": "PAUSED",
-      "language": "en",
-      "networks": {
-        "google_search": true,
-        "search_partners": false,
-        "display": false
-      },
-      "location_option": "PRESENCE",
-      "devices": "all; inspect mobile path before activation",
-      "audience_lists": [],
-      "auto_apply_recommendations": false,
-      "broad_match": false,
-      "dynamic_search_ads": false,
-      "performance_max": false,
-      "auto_tagging_change": "none; do not enable identifiers before privacy gate",
-      "bidding": "Manual CPC only if confirmed available; otherwise return to PM before choosing another strategy",
-      "max_cpc_account_currency": null,
-      "daily_budget_account_currency": null,
-      "start_date": null,
-      "end_date": null,
-      "conversion_optimization": "not configured; contact clicks must not be primary lead conversions",
-      "schedule": "all days after receiver coverage confirmed; exact dates/timezone required before activation",
-      "name": "zp_20261231_uk_diagnosis_search",
-      "geo": "UK",
-      "offer": "diagnosis",
-      "href": "https://zapleo.com/#contact",
-      "ad_groups": [
-        {
-          "name": "ai_diagnosis",
-          "keywords": [
-            {
-              "text": "AI implementation consulting",
-              "match": "EXACT"
-            },
-            {
-              "text": "AI implementation consulting",
-              "match": "PHRASE"
-            },
-            {
-              "text": "AI readiness assessment",
-              "match": "EXACT"
-            },
-            {
-              "text": "AI readiness assessment",
-              "match": "PHRASE"
-            },
-            {
-              "text": "AI process audit",
-              "match": "EXACT"
-            },
-            {
-              "text": "AI process audit",
-              "match": "PHRASE"
-            }
-          ],
-          "rsa": {
-            "headlines": [
-              "AI Implementation Diagnosis",
-              "Choose One Process First",
-              "AI Diagnosis: $3,000–5,000",
-              "Agree Measures Before Build",
-              "From Pilot To A Clear Plan",
-              "Discuss Your AI Process"
-            ],
-            "descriptions": [
-              "Define where AI fits, what to build first and what should stay with people.",
-              "A 1–2 week diagnosis for a named process owner. Scope and price agreed in writing.",
-              "For sales and operations teams with a concrete process and a measurable baseline.",
-              "Discuss your process, owner and current measures. Implementation is priced separately."
-            ]
-          }
-        }
-      ],
-      "negative_keywords_phrase": [
-        "jobs",
-        "job",
-        "salary",
-        "career",
-        "course",
-        "certification",
-        "training course",
-        "free",
-        "template",
-        "download",
-        "definition",
-        "what is",
-        "student",
-        "internship",
-        "credit recovery",
-        "debt collection"
-      ],
-      "utm": {
-        "source": "google",
-        "medium": "cpc",
-        "campaign": "zp_20261231_uk_diagnosis_search",
-        "content": "diagnosis_a",
-        "term": "ai_diagnosis"
-      }
-    }
-  ],
-  "meta_leads": {
-    "name": "zp_20261231_uk_recovery_meta",
-    "status": "PAUSED",
-    "objective": "LEADS",
-    "conversion_location": "INSTANT_FORM; specification only until processor and privacy gate",
-    "account_id": null,
-    "page_id": null,
-    "form_id": null,
-    "geo": "UK; select only if approved, do not activate alongside all market variants",
-    "language": "en",
-    "budget_mode": "lifetime only after exact total, dates, currency and controls confirmed",
-    "lifetime_budget_account_currency": null,
-    "optimization": "Leads; exact supported performance goal requires account inspection",
-    "ad_sets": [
-      {
-        "name": "broad_business_fit",
-        "status": "PAUSED",
-        "audience": "UK adult business audience; no private lists; broad targeting is not verified owner targeting",
-        "targeting_ids": [],
-        "audience_estimate": null,
-        "placements": "inspect available Feed/Stories/Reels and asset previews; select explicitly in account",
-        "expansion": "inspect and record actual defaults; do not claim hard interest restrictions"
-      },
-      {
-        "name": "crm_context_candidate",
-        "status": "PAUSED",
-        "audience": "CRM/sales/operations context only if options actually exist in this account",
-        "targeting_ids": [],
-        "audience_estimate": null,
-        "activation": "alternative, not simultaneous at small budget; omit if unavailable"
-      }
-    ],
-    "ads": [
-      {
-        "name": "loss_map_a",
-        "status": "PAUSED",
-        "headline": "Where Do Inbound Leads Go?",
-        "primary_text": "100+ inbound leads a month and a CRM? Trace one funnel from ad source to first reply. A 10-business-day diagnosis costs $5,000 and includes a loss map and first-fix blueprint. Implementation is separate. Ask whether your process fits.",
-        "cta_candidate": "LEARN_MORE; confirm supported label before save",
-        "visual": {
-          "size": "1080x1350; separate 1080x1920 crop with safe zones",
-          "direction": "Simple original diagram: Ad → CRM → First reply → Owner. Highlight one missing handoff. No client logos, screenshots, fabricated charts or revenue promises.",
-          "visible_text": "Find the missing handoff\n10 business days · $5,000\nDiagnosis + first-fix blueprint",
-          "status": "brief only; no generated image asset"
-        }
-      },
-      {
-        "name": "scope_b",
-        "status": "PAUSED",
-        "headline": "One Funnel. Clear Scope.",
-        "primary_text": "A paid diagnosis for teams with 100+ inbound leads a month, CRM history and a named process owner. One funnel, one CRM, one main channel, up to 30 days of history. $5,000. Sales growth is not guaranteed.",
-        "cta_candidate": "LEARN_MORE; confirm availability",
-        "visual": {
-          "size": "1080x1350; 1080x1920 adaptation",
-          "direction": "Original typographic scope card on dark background; three deliverables with clear hierarchy. Use no personal data.",
-          "visible_text": "Loss map\nOpportunity model\nFirst-fix blueprint\n$5,000 diagnosis",
-          "status": "brief only; no generated image asset"
-        }
-      }
-    ],
-    "form": {
-      "type_candidate": "higher intent with review step, if available",
-      "intro": "Check fit for a $5,000, 10-business-day diagnosis. Production implementation is separate.",
-      "privacy_href": "https://zapleo.com/privacy/",
-      "privacy_gate": "current policy must be reviewed before form creation; URL alone is insufficient",
-      "fields": [
-        "work email",
-        "company",
-        "role",
-        "monthly inbound band",
-        "CRM/history availability",
-        "main operational gap",
-        "budget fit for $5,000",
-        "decision timeframe",
-        "lawful export availability"
-      ],
-      "thank_you": "Your request was submitted. We will review fit and reply using your contact details.",
-      "recipient_verified": false
-    },
-    "pixel": false,
-    "capi": false,
-    "customer_lists": false,
-    "remarketing": false,
-    "utm": {
-      "source": "meta",
-      "medium": "paid_social",
-      "campaign": "zp_20261231_uk_recovery_meta",
-      "content": "use ad code"
-    }
-  },
-  "localized_copy_for_later_review": {
-    "ru": {
-      "headline": "Где теряются входящие заявки?",
-      "body": "100+ входящих в месяц и CRM? Диагностика одного пути заявки за 10 рабочих дней: карта потерь, модель возможностей и план первого исправления. $5 000. Внедрение отдельно. Рост продаж не гарантируется.",
-      "cta": "Проверить соответствие задачи"
-    },
-    "uk": {
-      "headline": "Де губляться вхідні заявки?",
-      "body": "100+ вхідних на місяць і CRM? Діагностика одного шляху заявки за 10 робочих днів: карта втрат, модель можливостей і план першого виправлення. $5 000. Впровадження окремо. Зростання продажів не гарантується.",
-      "cta": "Перевірити відповідність задачі"
-    }
-  },
-  "organic_alternative": {
-    "asset": "public checklist brief, not created or published",
-    "title": "Seven checks between an ad and a first reply",
-    "outline": [
-      "source retained",
-      "CRM record exists",
-      "first useful reply measured",
-      "missed calls followed up",
-      "handoff has owner",
-      "duplicates identified",
-      "compare costs with actual outcomes"
-    ],
-    "cta": "If you have 100+ inbound leads a month and CRM history, discuss the $5,000 sprint fit.",
-    "distribution": "public owned channels only after content review; no private correspondence or databases used for targeting",
-    "measurement": "content cohort tracked separately from paid; downloads never counted as qualified leads"
-  }
+	"version": 1,
+	"task_id": "zapleo-paid-acquisition-research-campaign-20261231",
+	"project": "zapleo",
+	"artifact_type": "manual_build_specification_not_api_payload_or_import",
+	"account_drafts_created": false,
+	"publish_authorized": false,
+	"spend_authorized": false,
+	"account_id": null,
+	"account_currency": null,
+	"account_timezone": null,
+	"approved_geo": null,
+	"approved_total_limit": null,
+	"creation_gate": [
+		"verify personal account ownership and permissions",
+		"receive forecasts and actual available targeting",
+		"pass policy and consent review for any PII collection",
+		"fill budget/bids/dates/currency/timezone with PM",
+		"save paused/unpublished only and return IDs/screenshots; never publish"
+	],
+	"campaign_variants": "mutually exclusive markets; activate only specifically approved variants after all gates",
+	"google_search": [
+		{
+			"status": "PAUSED",
+			"language": "en",
+			"networks": {
+				"google_search": true,
+				"search_partners": false,
+				"display": false
+			},
+			"location_option": "PRESENCE",
+			"devices": "all; inspect mobile path before activation",
+			"audience_lists": [],
+			"auto_apply_recommendations": false,
+			"broad_match": false,
+			"dynamic_search_ads": false,
+			"performance_max": false,
+			"auto_tagging_change": "none; do not enable identifiers before privacy gate",
+			"bidding": "Manual CPC only if confirmed available; otherwise return to PM before choosing another strategy",
+			"max_cpc_account_currency": null,
+			"daily_budget_account_currency": null,
+			"start_date": null,
+			"end_date": null,
+			"conversion_optimization": "not configured; contact clicks must not be primary lead conversions",
+			"schedule": "all days after receiver coverage confirmed; exact dates/timezone required before activation",
+			"name": "zp_20261231_uk_recovery_search",
+			"geo": "UK",
+			"offer": "recovery",
+			"href": "https://zapleo.com/revenue-recovery/",
+			"ad_groups": [
+				{
+					"name": "funnel_audit",
+					"keywords": [
+						{
+							"text": "sales funnel audit",
+							"match": "EXACT"
+						},
+						{
+							"text": "sales funnel audit",
+							"match": "PHRASE"
+						},
+						{
+							"text": "lead management audit",
+							"match": "EXACT"
+						},
+						{
+							"text": "lead management audit",
+							"match": "PHRASE"
+						},
+						{
+							"text": "revenue operations audit",
+							"match": "EXACT"
+						},
+						{
+							"text": "revenue operations audit",
+							"match": "PHRASE"
+						}
+					],
+					"rsa": {
+						"headlines": [
+							"Find Lost Inbound Leads",
+							"CRM & Funnel Diagnosis",
+							"10 Business Days, $5,000",
+							"One Funnel. Clear Scope.",
+							"Map Your Lead Handoffs",
+							"Check Your Sprint Fit"
+						],
+						"descriptions": [
+							"100+ inbound leads a month? Trace one funnel from ad source to CRM and first reply.",
+							"A loss map, opportunity model and first-fix blueprint. Implementation is separate.",
+							"One CRM, one main channel, up to 30 days of history. Lawful access required.",
+							"Fixed $5,000 diagnosis. Scope agreed before payment. Sales growth is not guaranteed."
+						]
+					}
+				},
+				{
+					"name": "crm_audit",
+					"keywords": [
+						{
+							"text": "CRM audit service",
+							"match": "EXACT"
+						},
+						{
+							"text": "CRM audit service",
+							"match": "PHRASE"
+						},
+						{
+							"text": "CRM attribution audit",
+							"match": "EXACT"
+						},
+						{
+							"text": "CRM attribution audit",
+							"match": "PHRASE"
+						},
+						{
+							"text": "lead response audit",
+							"match": "EXACT"
+						},
+						{
+							"text": "lead response audit",
+							"match": "PHRASE"
+						}
+					],
+					"rsa": {
+						"headlines": [
+							"Find Lost Inbound Leads",
+							"CRM & Funnel Diagnosis",
+							"10 Business Days, $5,000",
+							"One Funnel. Clear Scope.",
+							"Map Your Lead Handoffs",
+							"Check Your Sprint Fit"
+						],
+						"descriptions": [
+							"100+ inbound leads a month? Trace one funnel from ad source to CRM and first reply.",
+							"A loss map, opportunity model and first-fix blueprint. Implementation is separate.",
+							"One CRM, one main channel, up to 30 days of history. Lawful access required.",
+							"Fixed $5,000 diagnosis. Scope agreed before payment. Sales growth is not guaranteed."
+						]
+					}
+				}
+			],
+			"negative_keywords_phrase": [
+				"jobs",
+				"job",
+				"salary",
+				"career",
+				"course",
+				"certification",
+				"training course",
+				"free",
+				"template",
+				"download",
+				"definition",
+				"what is",
+				"student",
+				"internship",
+				"credit recovery",
+				"debt collection"
+			],
+			"utm": {
+				"source": "google",
+				"medium": "cpc",
+				"campaign": "zp_20261231_uk_recovery_search",
+				"content": "loss_map_a",
+				"term": "use ad group code from allowlist"
+			}
+		},
+		{
+			"status": "PAUSED",
+			"language": "en",
+			"networks": {
+				"google_search": true,
+				"search_partners": false,
+				"display": false
+			},
+			"location_option": "PRESENCE",
+			"devices": "all; inspect mobile path before activation",
+			"audience_lists": [],
+			"auto_apply_recommendations": false,
+			"broad_match": false,
+			"dynamic_search_ads": false,
+			"performance_max": false,
+			"auto_tagging_change": "none; do not enable identifiers before privacy gate",
+			"bidding": "Manual CPC only if confirmed available; otherwise return to PM before choosing another strategy",
+			"max_cpc_account_currency": null,
+			"daily_budget_account_currency": null,
+			"start_date": null,
+			"end_date": null,
+			"conversion_optimization": "not configured; contact clicks must not be primary lead conversions",
+			"schedule": "all days after receiver coverage confirmed; exact dates/timezone required before activation",
+			"name": "zp_20261231_sg_recovery_search",
+			"geo": "SG",
+			"offer": "recovery",
+			"href": "https://zapleo.com/revenue-recovery/",
+			"ad_groups": [
+				{
+					"name": "funnel_audit",
+					"keywords": [
+						{
+							"text": "sales funnel audit",
+							"match": "EXACT"
+						},
+						{
+							"text": "sales funnel audit",
+							"match": "PHRASE"
+						},
+						{
+							"text": "lead management audit",
+							"match": "EXACT"
+						},
+						{
+							"text": "lead management audit",
+							"match": "PHRASE"
+						},
+						{
+							"text": "revenue operations audit",
+							"match": "EXACT"
+						},
+						{
+							"text": "revenue operations audit",
+							"match": "PHRASE"
+						}
+					],
+					"rsa": {
+						"headlines": [
+							"Find Lost Inbound Leads",
+							"CRM & Funnel Diagnosis",
+							"10 Business Days, $5,000",
+							"One Funnel. Clear Scope.",
+							"Map Your Lead Handoffs",
+							"Check Your Sprint Fit"
+						],
+						"descriptions": [
+							"100+ inbound leads a month? Trace one funnel from ad source to CRM and first reply.",
+							"A loss map, opportunity model and first-fix blueprint. Implementation is separate.",
+							"One CRM, one main channel, up to 30 days of history. Lawful access required.",
+							"Fixed $5,000 diagnosis. Scope agreed before payment. Sales growth is not guaranteed."
+						]
+					}
+				},
+				{
+					"name": "crm_audit",
+					"keywords": [
+						{
+							"text": "CRM audit service",
+							"match": "EXACT"
+						},
+						{
+							"text": "CRM audit service",
+							"match": "PHRASE"
+						},
+						{
+							"text": "CRM attribution audit",
+							"match": "EXACT"
+						},
+						{
+							"text": "CRM attribution audit",
+							"match": "PHRASE"
+						},
+						{
+							"text": "lead response audit",
+							"match": "EXACT"
+						},
+						{
+							"text": "lead response audit",
+							"match": "PHRASE"
+						}
+					],
+					"rsa": {
+						"headlines": [
+							"Find Lost Inbound Leads",
+							"CRM & Funnel Diagnosis",
+							"10 Business Days, $5,000",
+							"One Funnel. Clear Scope.",
+							"Map Your Lead Handoffs",
+							"Check Your Sprint Fit"
+						],
+						"descriptions": [
+							"100+ inbound leads a month? Trace one funnel from ad source to CRM and first reply.",
+							"A loss map, opportunity model and first-fix blueprint. Implementation is separate.",
+							"One CRM, one main channel, up to 30 days of history. Lawful access required.",
+							"Fixed $5,000 diagnosis. Scope agreed before payment. Sales growth is not guaranteed."
+						]
+					}
+				}
+			],
+			"negative_keywords_phrase": [
+				"jobs",
+				"job",
+				"salary",
+				"career",
+				"course",
+				"certification",
+				"training course",
+				"free",
+				"template",
+				"download",
+				"definition",
+				"what is",
+				"student",
+				"internship",
+				"credit recovery",
+				"debt collection"
+			],
+			"utm": {
+				"source": "google",
+				"medium": "cpc",
+				"campaign": "zp_20261231_sg_recovery_search",
+				"content": "loss_map_a",
+				"term": "use ad group code from allowlist"
+			}
+		},
+		{
+			"status": "PAUSED",
+			"language": "en",
+			"networks": {
+				"google_search": true,
+				"search_partners": false,
+				"display": false
+			},
+			"location_option": "PRESENCE",
+			"devices": "all; inspect mobile path before activation",
+			"audience_lists": [],
+			"auto_apply_recommendations": false,
+			"broad_match": false,
+			"dynamic_search_ads": false,
+			"performance_max": false,
+			"auto_tagging_change": "none; do not enable identifiers before privacy gate",
+			"bidding": "Manual CPC only if confirmed available; otherwise return to PM before choosing another strategy",
+			"max_cpc_account_currency": null,
+			"daily_budget_account_currency": null,
+			"start_date": null,
+			"end_date": null,
+			"conversion_optimization": "not configured; contact clicks must not be primary lead conversions",
+			"schedule": "all days after receiver coverage confirmed; exact dates/timezone required before activation",
+			"name": "zp_20261231_au_recovery_search",
+			"geo": "AU",
+			"offer": "recovery",
+			"href": "https://zapleo.com/revenue-recovery/",
+			"ad_groups": [
+				{
+					"name": "funnel_audit",
+					"keywords": [
+						{
+							"text": "sales funnel audit",
+							"match": "EXACT"
+						},
+						{
+							"text": "sales funnel audit",
+							"match": "PHRASE"
+						},
+						{
+							"text": "lead management audit",
+							"match": "EXACT"
+						},
+						{
+							"text": "lead management audit",
+							"match": "PHRASE"
+						},
+						{
+							"text": "revenue operations audit",
+							"match": "EXACT"
+						},
+						{
+							"text": "revenue operations audit",
+							"match": "PHRASE"
+						}
+					],
+					"rsa": {
+						"headlines": [
+							"Find Lost Inbound Leads",
+							"CRM & Funnel Diagnosis",
+							"10 Business Days, $5,000",
+							"One Funnel. Clear Scope.",
+							"Map Your Lead Handoffs",
+							"Check Your Sprint Fit"
+						],
+						"descriptions": [
+							"100+ inbound leads a month? Trace one funnel from ad source to CRM and first reply.",
+							"A loss map, opportunity model and first-fix blueprint. Implementation is separate.",
+							"One CRM, one main channel, up to 30 days of history. Lawful access required.",
+							"Fixed $5,000 diagnosis. Scope agreed before payment. Sales growth is not guaranteed."
+						]
+					}
+				},
+				{
+					"name": "crm_audit",
+					"keywords": [
+						{
+							"text": "CRM audit service",
+							"match": "EXACT"
+						},
+						{
+							"text": "CRM audit service",
+							"match": "PHRASE"
+						},
+						{
+							"text": "CRM attribution audit",
+							"match": "EXACT"
+						},
+						{
+							"text": "CRM attribution audit",
+							"match": "PHRASE"
+						},
+						{
+							"text": "lead response audit",
+							"match": "EXACT"
+						},
+						{
+							"text": "lead response audit",
+							"match": "PHRASE"
+						}
+					],
+					"rsa": {
+						"headlines": [
+							"Find Lost Inbound Leads",
+							"CRM & Funnel Diagnosis",
+							"10 Business Days, $5,000",
+							"One Funnel. Clear Scope.",
+							"Map Your Lead Handoffs",
+							"Check Your Sprint Fit"
+						],
+						"descriptions": [
+							"100+ inbound leads a month? Trace one funnel from ad source to CRM and first reply.",
+							"A loss map, opportunity model and first-fix blueprint. Implementation is separate.",
+							"One CRM, one main channel, up to 30 days of history. Lawful access required.",
+							"Fixed $5,000 diagnosis. Scope agreed before payment. Sales growth is not guaranteed."
+						]
+					}
+				}
+			],
+			"negative_keywords_phrase": [
+				"jobs",
+				"job",
+				"salary",
+				"career",
+				"course",
+				"certification",
+				"training course",
+				"free",
+				"template",
+				"download",
+				"definition",
+				"what is",
+				"student",
+				"internship",
+				"credit recovery",
+				"debt collection"
+			],
+			"utm": {
+				"source": "google",
+				"medium": "cpc",
+				"campaign": "zp_20261231_au_recovery_search",
+				"content": "loss_map_a",
+				"term": "use ad group code from allowlist"
+			}
+		},
+		{
+			"status": "PAUSED",
+			"language": "en",
+			"networks": {
+				"google_search": true,
+				"search_partners": false,
+				"display": false
+			},
+			"location_option": "PRESENCE",
+			"devices": "all; inspect mobile path before activation",
+			"audience_lists": [],
+			"auto_apply_recommendations": false,
+			"broad_match": false,
+			"dynamic_search_ads": false,
+			"performance_max": false,
+			"auto_tagging_change": "none; do not enable identifiers before privacy gate",
+			"bidding": "Manual CPC only if confirmed available; otherwise return to PM before choosing another strategy",
+			"max_cpc_account_currency": null,
+			"daily_budget_account_currency": null,
+			"start_date": null,
+			"end_date": null,
+			"conversion_optimization": "not configured; contact clicks must not be primary lead conversions",
+			"schedule": "all days after receiver coverage confirmed; exact dates/timezone required before activation",
+			"name": "zp_20261231_uk_diagnosis_search",
+			"geo": "UK",
+			"offer": "diagnosis",
+			"href": "https://zapleo.com/#contact",
+			"ad_groups": [
+				{
+					"name": "ai_diagnosis",
+					"keywords": [
+						{
+							"text": "AI implementation consulting",
+							"match": "EXACT"
+						},
+						{
+							"text": "AI implementation consulting",
+							"match": "PHRASE"
+						},
+						{
+							"text": "AI readiness assessment",
+							"match": "EXACT"
+						},
+						{
+							"text": "AI readiness assessment",
+							"match": "PHRASE"
+						},
+						{
+							"text": "AI process audit",
+							"match": "EXACT"
+						},
+						{
+							"text": "AI process audit",
+							"match": "PHRASE"
+						}
+					],
+					"rsa": {
+						"headlines": [
+							"AI Implementation Diagnosis",
+							"Choose One Process First",
+							"AI Diagnosis: $3,000–5,000",
+							"Agree Measures Before Build",
+							"From Pilot To A Clear Plan",
+							"Discuss Your AI Process"
+						],
+						"descriptions": [
+							"Define where AI fits, what to build first and what should stay with people.",
+							"A 1–2 week diagnosis for a named process owner. Scope and price agreed in writing.",
+							"For sales and operations teams with a concrete process and a measurable baseline.",
+							"Discuss your process, owner and current measures. Implementation is priced separately."
+						]
+					}
+				}
+			],
+			"negative_keywords_phrase": [
+				"jobs",
+				"job",
+				"salary",
+				"career",
+				"course",
+				"certification",
+				"training course",
+				"free",
+				"template",
+				"download",
+				"definition",
+				"what is",
+				"student",
+				"internship",
+				"credit recovery",
+				"debt collection"
+			],
+			"utm": {
+				"source": "google",
+				"medium": "cpc",
+				"campaign": "zp_20261231_uk_diagnosis_search",
+				"content": "diagnosis_a",
+				"term": "ai_diagnosis"
+			}
+		}
+	],
+	"meta_leads": {
+		"name": "zp_20261231_uk_recovery_meta",
+		"status": "PAUSED",
+		"objective": "LEADS",
+		"conversion_location": "INSTANT_FORM; specification only until processor and privacy gate",
+		"account_id": null,
+		"page_id": null,
+		"form_id": null,
+		"geo": "UK; select only if approved, do not activate alongside all market variants",
+		"language": "en",
+		"budget_mode": "lifetime only after exact total, dates, currency and controls confirmed",
+		"lifetime_budget_account_currency": null,
+		"optimization": "Leads; exact supported performance goal requires account inspection",
+		"ad_sets": [
+			{
+				"name": "broad_business_fit",
+				"status": "PAUSED",
+				"audience": "UK adult business audience; no private lists; broad targeting is not verified owner targeting",
+				"targeting_ids": [],
+				"audience_estimate": null,
+				"placements": "inspect available Feed/Stories/Reels and asset previews; select explicitly in account",
+				"expansion": "inspect and record actual defaults; do not claim hard interest restrictions"
+			},
+			{
+				"name": "crm_context_candidate",
+				"status": "PAUSED",
+				"audience": "CRM/sales/operations context only if options actually exist in this account",
+				"targeting_ids": [],
+				"audience_estimate": null,
+				"activation": "alternative, not simultaneous at small budget; omit if unavailable"
+			}
+		],
+		"ads": [
+			{
+				"name": "loss_map_a",
+				"status": "PAUSED",
+				"headline": "Where Do Inbound Leads Go?",
+				"primary_text": "100+ inbound leads a month and a CRM? Trace one funnel from ad source to first reply. A 10-business-day diagnosis costs $5,000 and includes a loss map and first-fix blueprint. Implementation is separate. Ask whether your process fits.",
+				"cta_candidate": "LEARN_MORE; confirm supported label before save",
+				"visual": {
+					"size": "1080x1350; separate 1080x1920 crop with safe zones",
+					"direction": "Simple original diagram: Ad → CRM → First reply → Owner. Highlight one missing handoff. No client logos, screenshots, fabricated charts or revenue promises.",
+					"visible_text": "Find the missing handoff\n10 business days · $5,000\nDiagnosis + first-fix blueprint",
+					"status": "brief only; no generated image asset"
+				}
+			},
+			{
+				"name": "scope_b",
+				"status": "PAUSED",
+				"headline": "One Funnel. Clear Scope.",
+				"primary_text": "A paid diagnosis for teams with 100+ inbound leads a month, CRM history and a named process owner. One funnel, one CRM, one main channel, up to 30 days of history. $5,000. Sales growth is not guaranteed.",
+				"cta_candidate": "LEARN_MORE; confirm availability",
+				"visual": {
+					"size": "1080x1350; 1080x1920 adaptation",
+					"direction": "Original typographic scope card on dark background; three deliverables with clear hierarchy. Use no personal data.",
+					"visible_text": "Loss map\nOpportunity model\nFirst-fix blueprint\n$5,000 diagnosis",
+					"status": "brief only; no generated image asset"
+				}
+			}
+		],
+		"form": {
+			"type_candidate": "higher intent with review step, if available",
+			"intro": "Check fit for a $5,000, 10-business-day diagnosis. Production implementation is separate.",
+			"privacy_href": "https://zapleo.com/privacy/",
+			"privacy_gate": "current policy must be reviewed before form creation; URL alone is insufficient",
+			"fields": [
+				"work email",
+				"company",
+				"role",
+				"monthly inbound band",
+				"CRM/history availability",
+				"main operational gap",
+				"budget fit for $5,000",
+				"decision timeframe",
+				"lawful export availability"
+			],
+			"thank_you": "Your request was submitted. We will review fit and reply using your contact details.",
+			"recipient_verified": false
+		},
+		"pixel": false,
+		"capi": false,
+		"customer_lists": false,
+		"remarketing": false,
+		"utm": {
+			"source": "meta",
+			"medium": "paid_social",
+			"campaign": "zp_20261231_uk_recovery_meta",
+			"content": "use ad code"
+		}
+	},
+	"localized_copy_for_later_review": {
+		"ru": {
+			"headline": "Где теряются входящие заявки?",
+			"body": "100+ входящих в месяц и CRM? Диагностика одного пути заявки за 10 рабочих дней: карта потерь, модель возможностей и план первого исправления. $5 000. Внедрение отдельно. Рост продаж не гарантируется.",
+			"cta": "Проверить соответствие задачи"
+		},
+		"uk": {
+			"headline": "Де губляться вхідні заявки?",
+			"body": "100+ вхідних на місяць і CRM? Діагностика одного шляху заявки за 10 робочих днів: карта втрат, модель можливостей і план першого виправлення. $5 000. Впровадження окремо. Зростання продажів не гарантується.",
+			"cta": "Перевірити відповідність задачі"
+		}
+	},
+	"organic_alternative": {
+		"asset": "public checklist brief, not created or published",
+		"title": "Seven checks between an ad and a first reply",
+		"outline": [
+			"source retained",
+			"CRM record exists",
+			"first useful reply measured",
+			"missed calls followed up",
+			"handoff has owner",
+			"duplicates identified",
+			"compare costs with actual outcomes"
+		],
+		"cta": "If you have 100+ inbound leads a month and CRM history, discuss the $5,000 sprint fit.",
+		"distribution": "public owned channels only after content review; no private correspondence or databases used for targeting",
+		"measurement": "content cohort tracked separately from paid; downloads never counted as qualified leads"
+	}
 }
