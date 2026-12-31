@@ -135,16 +135,18 @@ for (const prefix of ["/", "/ru/", "/uk/"]) {
 		await expect(page).toHaveURL(
 			new URL(prefix + "revenue-recovery/", page.url()).href,
 		);
-		await expect(page.getByTestId("service-terms")).toContainText(/\$10[ ,]000/);
+		await expect(page.getByTestId("service-terms")).toContainText(
+			/\$10[ ,]000/,
+		);
 		await expect(page.locator(".eyebrow")).toContainText("20");
 		await expect(page).toHaveTitle(/20/);
 		await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
 			"content",
 			/20/,
 		);
-		await expect(page.getByTestId("service-terms").locator(".note")).toContainText(
-			/\$5[ ,]000.*\$5[ ,]000/,
-		);
+		await expect(
+			page.getByTestId("service-terms").locator(".note"),
+		).toContainText(/\$5[ ,]000.*\$5[ ,]000/);
 		await expect(page.locator("main")).toContainText(/93[.,]6\s*%/);
 	});
 }
@@ -169,7 +171,9 @@ test("sitemap lists only live routes", async ({ request }) => {
 	expect(locs.sort()).toEqual([...PAGES].sort());
 });
 
-test("AI summary publishes the current commercial terms", async ({ request }) => {
+test("AI summary publishes the current commercial terms", async ({
+	request,
+}) => {
 	const response = await request.get("/llms.txt");
 	expect(response.status()).toBe(200);
 	const text = await response.text();
