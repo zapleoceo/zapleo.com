@@ -4,9 +4,9 @@ Dmitriy Zaporozhets is an AI Implementation Lead and systems architect based in 
 
 ## Engagements (indicative ranges, scope written down before start)
 
-- AI diagnosis: US$3,000–5,000, 1–2 weeks. A sales-funnel variant is described at https://zapleo.com/revenue-recovery/ (US$5,000, ten business days).
-- Build and launch one system: US$15,000–40,000, 4–10 weeks.
-- Part-time AI lead: US$6,000–12,000 per month, from 3 months.
+- AI diagnosis: US$6,000–10,000, 2–4 weeks. A sales-funnel variant is described in the [Revenue Recovery Sprint offer](https://zapleo.com/revenue-recovery/) (US$10,000, twenty business days).
+- Build and launch one system: US$30,000–80,000, 8–20 weeks.
+- Part-time AI lead: US$12,000–24,000 per month, from 6 months.
 
 Revenue growth is not guaranteed.
 
@@ -15,16 +15,16 @@ Revenue growth is not guaranteed.
 - Sales attribution: links alone matched 595 of 1,315 records to ads (45.2%). Links plus images matched 1,231 (93.6%) in the same sample. The 636 extra matches measure attribution coverage, not additional sales.
 - ERP product lead for a network of 100+ branches. Modules roll out in stages. Network size does not imply deployment to every branch.
 - AI report verification tested in staging. Checks numbers and links against sources and removes unsupported claims after a retry.
-- AIbroker, a production gateway with project limits and per-call cost checks. Source: https://github.com/zapleoceo/AIbroker
+- AIbroker, a production gateway with project limits and per-call cost checks. Source: [AIbroker repository](https://github.com/zapleoceo/AIbroker)
 - Memory and task coordination in daily use, with source links and a record of handoffs.
 - Voice and chat characters in production with shared conversation history.
 
 ## Contact
 
-Telegram: https://t.me/zapleosoft
-Email: dima@zapleo.com
+[Message Dmitriy on Telegram](https://t.me/zapleosoft)
+[Email Dmitriy](mailto:dima@zapleo.com)
 
 ## Pages
 
-- https://zapleo.com/ (English), https://zapleo.com/ru/ (Russian), https://zapleo.com/uk/ (Ukrainian)
-- https://zapleo.com/revenue-recovery/
+- [English homepage](https://zapleo.com/), [Russian homepage](https://zapleo.com/ru/), [Ukrainian homepage](https://zapleo.com/uk/)
+- [Revenue Recovery Sprint offer](https://zapleo.com/revenue-recovery/)

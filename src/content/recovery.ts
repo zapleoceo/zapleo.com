@@ -30,7 +30,7 @@ type RecoveryCopy = {
 export const RECOVERY_COPY = {
 	en: {
 		service: {
-			eyebrow: "Revenue recovery sprint · 10 business days",
+			eyebrow: "Revenue recovery sprint · 20 business days",
 			title: "Find the sales your current funnel is missing.",
 			intro:
 				"I examine one inbound path from source to CRM, first response, calls and handoff. You receive a measured diagnosis and a buildable first fix, based on your own data.",
@@ -72,7 +72,7 @@ export const RECOVERY_COPY = {
 					body: "Prioritized actions, owner, effort, cost and an implementation specification for one pilot.",
 				},
 			],
-			processTitle: "The ten-day sequence",
+			processTitle: "The twenty-business-day sequence",
 			process: [
 				{
 					title: "01 · Scope and access",
@@ -96,9 +96,9 @@ export const RECOVERY_COPY = {
 				"Requires usable exports and a responsible person to answer operational questions.",
 				"This sprint diagnoses and specifies a pilot. Production integration, ongoing operation and guaranteed revenue are outside its scope.",
 			],
-			fee: "$5,000 fixed project fee",
+			fee: "$10,000 fixed project fee",
 			feeNote:
-				"$2,500 to start, $2,500 after the agreed deliverables are reviewed. Final scope is written down before payment.",
+				"$5,000 to start, $5,000 after the agreed deliverables are reviewed. Final scope is written down before payment.",
 			cta: "Ask for a fit call",
 			ctaNote:
 				"Email me your company, monthly lead volume, CRM and the gap you suspect. If this service is not a fit, I will say so.",
@@ -109,7 +109,7 @@ export const RECOVERY_COPY = {
 	},
 	uk: {
 		service: {
-			eyebrow: "Діагностика втрат · 10 робочих днів",
+			eyebrow: "Діагностика втрат · 20 робочих днів",
 			title: "Знайдіть продажі, які губить ваша поточна воронка.",
 			intro:
 				"Я перевіряю один шлях ліда від джерела до CRM, першої відповіді, дзвінків і передачі менеджеру. Ви отримуєте виміряну проблему та план першого виправлення.",
@@ -151,7 +151,7 @@ export const RECOVERY_COPY = {
 					body: "Пріоритети, відповідальні, зусилля, вартість і технічне завдання для пілота.",
 				},
 			],
-			processTitle: "Як проходять десять днів",
+			processTitle: "Як проходять двадцять робочих днів",
 			process: [
 				{
 					title: "01 · Межі й доступ",
@@ -175,9 +175,9 @@ export const RECOVERY_COPY = {
 				"Потрібні придатні експорти й людина, яка відповість на питання про процес.",
 				"Повноцінне впровадження, подальша підтримка та гарантія доходу не входять у діагностику.",
 			],
-			fee: "Фіксована вартість — $5 000",
+			fee: "Фіксована вартість — $10 000",
 			feeNote:
-				"$2 500 на старті й $2 500 після перегляду погоджених результатів. Обсяг роботи фіксуємо до оплати.",
+				"$5 000 на старті й $5 000 після перегляду погоджених результатів. Обсяг роботи фіксуємо до оплати.",
 			cta: "Обговорити відповідність задачі",
 			ctaNote:
 				"Напишіть назву компанії, кількість лідів, CRM і підозрювану проблему. Якщо формат не підійде, скажу прямо.",
@@ -188,7 +188,7 @@ export const RECOVERY_COPY = {
 	},
 	ru: {
 		service: {
-			eyebrow: "Диагностика потерь · 10 рабочих дней",
+			eyebrow: "Диагностика потерь · 20 рабочих дней",
 			title: "Найдите продажи, которые теряет ваша текущая воронка.",
 			intro:
 				"Я проверяю один путь лида от источника до CRM, первого ответа, звонков и передачи менеджеру. Вы получаете измеренную проблему и план первого исправления.",
@@ -230,7 +230,7 @@ export const RECOVERY_COPY = {
 					body: "Приоритеты, ответственные, усилия, стоимость и техническое задание для пилота.",
 				},
 			],
-			processTitle: "Как проходят десять дней",
+			processTitle: "Как проходят двадцать рабочих дней",
 			process: [
 				{
 					title: "01 · Границы и доступ",
@@ -254,9 +254,9 @@ export const RECOVERY_COPY = {
 				"Нужны пригодные выгрузки и человек, который ответит на вопросы о процессе.",
 				"Полное внедрение, дальнейшая поддержка и гарантия выручки не входят в диагностику.",
 			],
-			fee: "Фиксированная стоимость — $5 000",
+			fee: "Фиксированная стоимость — $10 000",
 			feeNote:
-				"$2 500 на старте и $2 500 после рассмотрения согласованных результатов. Объём работы закрепляем до оплаты.",
+				"$5 000 на старте и $5 000 после рассмотрения согласованных результатов. Объём работы закрепляем до оплаты.",
 			cta: "Обсудить задачу",
 			ctaNote:
 				"Напишите название компании, количество лидов, CRM и предполагаемую проблему. Если формат не подойдёт, скажу прямо.",
