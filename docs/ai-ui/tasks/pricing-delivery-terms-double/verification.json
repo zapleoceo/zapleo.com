@@ -1,0 +1,257 @@
+{
+	"version": "v1",
+	"base_version": "5ef5db35ea5a",
+	"recorded_at": "2026-12-31T06:56:11.439Z",
+	"task": "zapleo-site-pricing-delivery-terms-double-20261231",
+	"changed_paths": [
+		"src/content/home.en.ts",
+		"src/content/home.ru.ts",
+		"src/content/home.uk.ts",
+		"src/content/recovery.ts",
+		"public/llms.txt",
+		"tests/site.spec.ts",
+		"docs/ai-ui/tasks/pricing-delivery-terms-double/pm-report.md",
+		"docs/ai-ui/tasks/pricing-delivery-terms-double/verification.json"
+	],
+	"sha256": [
+		{
+			"file": "src/content/home.en.ts",
+			"sha256": "fc10ccfb292ba24f6be1b0c530caffbc4df7d999d4b8646f8cde98e6ef50b381"
+		},
+		{
+			"file": "src/content/home.ru.ts",
+			"sha256": "78a3efc5848d04ea2477f8545e3da4276f5d72de58eedee33d5826c54d77db24"
+		},
+		{
+			"file": "src/content/home.uk.ts",
+			"sha256": "e1906e83f3002b720d6ac13a7fcd584bd9fa9764a3e7f2d6e35e8adb21a66255"
+		},
+		{
+			"file": "src/content/recovery.ts",
+			"sha256": "7ff36f291b2b8f8c66a25cf2c37611c72bda1f9d8c8d54ea01742d0e549017a4"
+		},
+		{
+			"file": "public/llms.txt",
+			"sha256": "a90ae43da4abc27c0bb2a7ea049f95ef98bdaed2fcb83edcefb0dd53e766af8a"
+		},
+		{
+			"file": "tests/site.spec.ts",
+			"sha256": "6b189f532dc1b310a49810b5faf1f0d507924cb432f4f0e78fa08191486e7a05"
+		},
+		{
+			"file": "docs/ai-ui/tasks/pricing-delivery-terms-double/pm-report.md",
+			"sha256": "b861f889764c4fed8b22e1dca0be4624538a494d1be97ec8094b7e5e223332b6"
+		}
+	],
+	"source_checks": {
+		"passed": 22,
+		"failed": 0,
+		"skipped": 0,
+		"checks": [
+			{
+				"name": "en: all three home prices doubled",
+				"status": "passed"
+			},
+			{
+				"name": "en: home terms doubled",
+				"status": "passed"
+			},
+			{
+				"name": "en: all other home fields preserved apart from AI spelling",
+				"status": "passed"
+			},
+			{
+				"name": "ru: all three home prices doubled",
+				"status": "passed"
+			},
+			{
+				"name": "ru: home terms doubled",
+				"status": "passed"
+			},
+			{
+				"name": "ru: all other home fields preserved apart from AI spelling",
+				"status": "passed"
+			},
+			{
+				"name": "uk: all three home prices doubled",
+				"status": "passed"
+			},
+			{
+				"name": "uk: home terms doubled",
+				"status": "passed"
+			},
+			{
+				"name": "uk: all other home fields preserved apart from AI spelling",
+				"status": "passed"
+			},
+			{
+				"name": "en: Sprint price and both instalments doubled",
+				"status": "passed"
+			},
+			{
+				"name": "en: Sprint duration is 20 working days",
+				"status": "passed"
+			},
+			{
+				"name": "en: all noncommercial Sprint fields preserved",
+				"status": "passed"
+			},
+			{
+				"name": "ru: Sprint price and both instalments doubled",
+				"status": "passed"
+			},
+			{
+				"name": "ru: Sprint duration is 20 working days",
+				"status": "passed"
+			},
+			{
+				"name": "ru: all noncommercial Sprint fields preserved",
+				"status": "passed"
+			},
+			{
+				"name": "uk: Sprint price and both instalments doubled",
+				"status": "passed"
+			},
+			{
+				"name": "uk: Sprint duration is 20 working days",
+				"status": "passed"
+			},
+			{
+				"name": "uk: all noncommercial Sprint fields preserved",
+				"status": "passed"
+			},
+			{
+				"name": "AI summary has all four updated offers",
+				"status": "passed"
+			},
+			{
+				"name": "AI summary retains evidence and review period",
+				"status": "passed"
+			},
+			{
+				"name": "public summary links have meaningful labels and valid destinations",
+				"status": "passed"
+			},
+			{
+				"name": "no old commercial prices or durations in public content",
+				"status": "passed"
+			}
+		],
+		"command": "flock \"$TMP/project-tests.lock\" nice -n 10 ionice -c 3 node \"$TMP/pricing-double/check.cjs\""
+	},
+	"pytest": {
+		"executed_files": 0,
+		"passed": 0,
+		"failed": 0,
+		"skipped": 0,
+		"selection": "blocked: scripts/affected_tests.py absent; no Python test files in project"
+	},
+	"ci_only": [
+		"pnpm exec biome check . --reporter=github",
+		"pnpm exec tsc --noEmit",
+		"pnpm build",
+		"node --test tests/build-output.test.mjs",
+		"CI=true pnpm test"
+	],
+	"live_readback": {
+		"phase": "before broker commit and release",
+		"results": [
+			{
+				"href": "https://zapleo.com/",
+				"status": "200",
+				"exit_code": 0,
+				"error": "",
+				"bytes": 46592
+			},
+			{
+				"href": "https://zapleo.com/ru/",
+				"status": "200",
+				"exit_code": 0,
+				"error": "",
+				"bytes": 57380
+			},
+			{
+				"href": "https://zapleo.com/uk/",
+				"status": "200",
+				"exit_code": 0,
+				"error": "",
+				"bytes": 57705
+			},
+			{
+				"href": "https://zapleo.com/revenue-recovery/",
+				"status": "200",
+				"exit_code": 0,
+				"error": "",
+				"bytes": 31981
+			},
+			{
+				"href": "https://zapleo.com/ru/revenue-recovery/",
+				"status": "200",
+				"exit_code": 0,
+				"error": "",
+				"bytes": 36728
+			},
+			{
+				"href": "https://zapleo.com/uk/revenue-recovery/",
+				"status": "200",
+				"exit_code": 0,
+				"error": "",
+				"bytes": 36766
+			},
+			{
+				"href": "https://zapleo.com/llms.txt",
+				"status": "200",
+				"exit_code": 0,
+				"error": "",
+				"bytes": 1911
+			},
+			{
+				"href": "https://zapleo.com/sitemap.xml",
+				"status": "200",
+				"exit_code": 0,
+				"error": "",
+				"bytes": 4266
+			}
+		],
+		"content": "All commercial pages and AI summary still show old prices; not release acceptance"
+	},
+	"release": {
+		"confirmed": false,
+		"commit": null,
+		"next": "DOT answer, broker PR, green CI, deploy, normal URL readback"
+	},
+	"office_delivery": {
+		"confirmed": false,
+		"reason": "room_post requires approval; policy never"
+	},
+	"refs": [
+		{
+			"href": "https://zapleo.com/",
+			"label": "English homepage"
+		},
+		{
+			"href": "https://zapleo.com/ru/",
+			"label": "Russian homepage"
+		},
+		{
+			"href": "https://zapleo.com/uk/",
+			"label": "Ukrainian homepage"
+		},
+		{
+			"href": "https://zapleo.com/revenue-recovery/",
+			"label": "English Sprint offer"
+		},
+		{
+			"href": "https://zapleo.com/ru/revenue-recovery/",
+			"label": "Russian Sprint offer"
+		},
+		{
+			"href": "https://zapleo.com/uk/revenue-recovery/",
+			"label": "Ukrainian Sprint offer"
+		},
+		{
+			"href": "https://zapleo.com/llms.txt",
+			"label": "AI summary"
+		}
+	]
+}
