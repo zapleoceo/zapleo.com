@@ -1,0 +1,196 @@
+{
+	"version": 1,
+	"task_id": "zapleo-paid-acquisition-research-campaign-20261231",
+	"recorded_utc": "2026-12-31T06:47:31.809454+00:00",
+	"source_version_from_broker_history": "5ef5db35ea5a",
+	"source_version_independently_verified": false,
+	"new_commit": null,
+	"pr": null,
+	"release_verified": false,
+	"source_sha256": {
+		"README.md": "0f01a5125805c98df3ceb41e16145a2cce79db06b55a115f1b2c60645e3a2fe9",
+		"src/i18n/config.ts": "ed5232f9542f88290441316aa0b49d5300a45851e6ab91a3a4bc3197729a28be",
+		"src/content/home.en.ts": "3da025fea5020628455197c11a2f706a483fcf5df48abee158593eac66765e3e",
+		"src/content/home.ru.ts": "781e53419b491f09b3cf9eec2d2864054d061d152530cb0fd8638b885e383aec",
+		"src/content/home.uk.ts": "ed7c552a7a7dd818336d5611b8e61a3fcf2cda4fd9307a29fc24d8cf370e8467",
+		"src/content/recovery.ts": "b604172149ac90f17374274fb54e026ae90de46d2a948be0179d7c39bcaec808",
+		"src/components/home/hero.tsx": "20a698bbad2e53cf285b622e854b33bab8dbad7063f4f6bc9466632cdd80f409",
+		"src/components/recovery-page.tsx": "e3eec33d518a85e5ba81a2e8cf7ae0ccd584f3cdc65a4d081e365ddaca4d7398",
+		"src/components/analytics-consent.tsx": "d8840e337d6822e7e3aeb95e315ffdccc196f1ef15d2802fe519212f212e554c",
+		"src/content/privacy.ts": "4dca6374ed4895424738530f1d9559d825f75ce63e80c13906a3a586684c75b5",
+		"docs/analytics-consent.md": "0ed38582b636b9e3fd10dc205ce95dda593be1dc3e88b235f51f5dcaa7f4f5ee",
+		"tests/site.spec.ts": "78088dbc3a60657026a7495d993640e1039d62f71286c329c568db46f3cb131a",
+		"tests/analytics-consent.spec.ts": "f44bfe65541550c7ef6b8107a74c590932fe593fef2a10cb26a81d0450cc9fed",
+		"tests/build-output.test.mjs": "2bc991fa38d9ff7edc2df53f51fd262c9b1c4bfb92670d0d6a5648a45e2b2e09",
+		"tests/deploy-contract.test.mjs": "9eea36985a4f68d5925af9accf2a36992fa9fc15f275d721b699fcde01027bff",
+		".github/workflows/deploy.yml": "e787d42d4cb87df801286e77a4429e70144daec38678184c0aec7354b1cfa1d3"
+	},
+	"http_probe": {
+		"method": "Python urllib.request.urlopen normal URL, no query override, timeout=20; 2026-12-31 session observation",
+		"responses": [
+			{
+				"href": "https://zapleo.com/",
+				"status": 403
+			},
+			{
+				"href": "https://zapleo.com/revenue-recovery/",
+				"status": 403
+			},
+			{
+				"href": "https://zapleo.com/privacy/",
+				"status": 403
+			},
+			{
+				"href": "https://zapleo.com/ru/",
+				"status": 403
+			},
+			{
+				"href": "https://zapleo.com/ru/revenue-recovery/",
+				"status": 403
+			},
+			{
+				"href": "https://zapleo.com/ru/privacy/",
+				"status": 403
+			},
+			{
+				"href": "https://zapleo.com/uk/",
+				"status": 403
+			},
+			{
+				"href": "https://zapleo.com/uk/revenue-recovery/",
+				"status": 403
+			},
+			{
+				"href": "https://zapleo.com/uk/privacy/",
+				"status": 403
+			}
+		],
+		"successful": 0,
+		"failed_http_checks": 9,
+		"browser_checks": 0,
+		"limitations": "403 observed from executor network; cannot establish current production HTML or a site outage"
+	},
+	"office": {
+		"rules_version": 24,
+		"card_read": true,
+		"events_requested": 40,
+		"task_history_messages_requested": 100,
+		"open_inventory_read": true,
+		"independent_research_message": 36193,
+		"pm_request_delivery": "rejected: MCP tool call requires approval, but approval policy is never",
+		"pm_delivery_confirmed": false,
+		"lease_reclaimed": false
+	},
+	"source_findings": {
+		"locales": ["en", "ru", "uk"],
+		"label_uk": "UA",
+		"forms": false,
+		"receipt_backend": false,
+		"analytics_events": [
+			"page_view",
+			"contact_email_click",
+			"contact_telegram_click",
+			"contact_whatsapp_click"
+		],
+		"consent_enforced_in_source": true,
+		"ad_permissions": "denied",
+		"utm_mapping_implemented": false,
+		"analytics_ingestion_verified": false,
+		"qualification_implemented": false,
+		"case": {
+			"sample": 1315,
+			"link_matches": 595,
+			"link_and_image_matches": 1231,
+			"additional_matches": 636,
+			"coverage_percent": [45.2, 93.6],
+			"original_dataset_accessed": false,
+			"sales_growth_measured": false
+		}
+	},
+	"environment": {
+		"commands": {
+			"node": "/usr/local/bin/node",
+			"pnpm": null,
+			"pytest": "/usr/local/bin/pytest",
+			"flock": "/usr/bin/flock",
+			"nice": "/usr/bin/nice",
+			"ionice": "/usr/bin/ionice",
+			"graphify": null
+		},
+		"node_modules": false,
+		"next_local_docs": false,
+		"affected_test_selector": false,
+		"supplied_diff_found": false,
+		"shared_test_lock_path_provided": false
+	},
+	"tests": {
+		"selection_status": "blocked: selector missing; no behavioral source change",
+		"changed_paths": [
+			"docs/ai-ui/tasks/paid-acquisition-research-campaign/pm-report.md",
+			"docs/ai-ui/tasks/paid-acquisition-research-campaign/measurement-acceptance.md",
+			"docs/ai-ui/tasks/paid-acquisition-research-campaign/campaign-drafts.json",
+			"docs/ai-ui/tasks/paid-acquisition-research-campaign/verification.json"
+		],
+		"command": null,
+		"executed": 0,
+		"passed": 0,
+		"failed": 0,
+		"skipped": 0,
+		"ci_only_existing_files": [
+			"tests/build-output.test.mjs",
+			"tests/deploy-contract.test.mjs",
+			"tests/site.spec.ts",
+			"tests/analytics-consent.spec.ts"
+		],
+		"ci_scope": "existing release checks for any separately approved site change; not selector output",
+		"postgres_tests_executed": false
+	},
+	"ad_platform": {
+		"tools_for_ga4_google_ads_meta_ads_found": false,
+		"account_selected": false,
+		"draft_ids": [],
+		"forecasts": null,
+		"meta_targeting_verified": false,
+		"spent": 0,
+		"published": false
+	},
+	"public_refs": [
+		{
+			"title": "Current site search snapshot; not live acceptance",
+			"href": "https://zapleo.com/"
+		},
+		{
+			"title": "Recovery offer search snapshot",
+			"href": "https://zapleo.com/revenue-recovery/"
+		},
+		{
+			"title": "HubSpot product catalog",
+			"href": "https://legal.hubspot.com/hubspot-product-and-services-catalog/products"
+		},
+		{
+			"title": "KOI AI fractional officer",
+			"href": "https://www.getkoi.ai/services/fractional-ai-officer"
+		},
+		{
+			"title": "Healthcare specialist positioning",
+			"href": "https://www.hugoacurio.com/fractional-chief-ai-officer"
+		},
+		{
+			"title": "Google average daily budgets",
+			"href": "https://support.google.com/google-ads/answer/6385083?hl=en"
+		},
+		{
+			"title": "Google advanced location options",
+			"href": "https://support.google.com/google-ads/answer/1722038?hl=en"
+		}
+	],
+	"artifact_validation": {
+		"kind": "artifact integrity checks, not pytest or browser acceptance",
+		"command": "Python standard-library validation via stdin: JSON, RSA lengths, paused state, Markdown targets, source hashes and arithmetic",
+		"passed": 45,
+		"failed": 0,
+		"skipped": 0,
+		"raw_log_location": "$TMP/zapleo-campaign-artifact-validation.json",
+		"limitations": "external destinations reviewed against accessed sources, not all live HTTP reachable; not test selection or CI"
+	}
+}
