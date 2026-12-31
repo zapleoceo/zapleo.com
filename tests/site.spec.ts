@@ -109,6 +109,22 @@ for (const prefix of ["/", "/ru/", "/uk/"]) {
 				await expect(card.locator(part)).toBeVisible();
 			}
 		}
+		await expect(page.locator("#formats .price")).toHaveText([
+			/\$6[ ,]000–10[ ,]000/,
+			/\$30[ ,]000–80[ ,]000/,
+			/\$12[ ,]000–24[ ,]000/,
+		]);
+		await expect(page.locator("#formats")).toContainText(/2–4/);
+		await expect(page.locator("#formats")).toContainText(/8–20/);
+		await expect(page.locator("#formats")).toContainText(
+			/from 6 months|от 6 месяцев|від 6 місяців/,
+		);
+		const schema = await page
+			.locator('script[type="application/ld+json"]')
+			.textContent();
+		expect(schema).toContain("$6,000–10,000, 2–4 weeks");
+		expect(schema).toContain("$30,000–80,000, 8–20 weeks");
+		expect(schema).toContain("$12,000–24,000 / month, from 6 months");
 		await expect(page.locator("#process")).toContainText("30");
 		await page.locator(".hero .button").last().click();
 		await expect(page).toHaveURL(/#contact$/);
@@ -119,7 +135,16 @@ for (const prefix of ["/", "/ru/", "/uk/"]) {
 		await expect(page).toHaveURL(
 			new URL(prefix + "revenue-recovery/", page.url()).href,
 		);
-		await expect(page.getByTestId("service-terms")).toContainText(/\$5[ ,]000/);
+		await expect(page.getByTestId("service-terms")).toContainText(/\$10[ ,]000/);
+		await expect(page.locator(".eyebrow")).toContainText("20");
+		await expect(page).toHaveTitle(/20/);
+		await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
+			"content",
+			/20/,
+		);
+		await expect(page.getByTestId("service-terms").locator(".note")).toContainText(
+			/\$5[ ,]000.*\$5[ ,]000/,
+		);
 		await expect(page.locator("main")).toContainText(/93[.,]6\s*%/);
 	});
 }
@@ -142,4 +167,18 @@ test("sitemap lists only live routes", async ({ request }) => {
 		...xml.matchAll(/<loc>https:\/\/zapleo\.com([^<]*)<\/loc>/g),
 	].map((m) => m[1]);
 	expect(locs.sort()).toEqual([...PAGES].sort());
+});
+
+test("AI summary publishes the current commercial terms", async ({ request }) => {
+	const response = await request.get("/llms.txt");
+	expect(response.status()).toBe(200);
+	const text = await response.text();
+	for (const offer of [
+		"US$6,000–10,000, 2–4 weeks",
+		"US$10,000, twenty business days",
+		"US$30,000–80,000, 8–20 weeks",
+		"US$12,000–24,000 per month, from 6 months",
+	]) {
+		expect(text).toContain(offer);
+	}
 });

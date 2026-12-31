@@ -167,21 +167,21 @@ export const en: HomeCopy = {
 		items: [
 			{
 				name: "AI diagnosis",
-				price: "$3,000–5,000",
-				term: "1–2 weeks, fixed price",
+				price: "$6,000–10,000",
+				term: "2–4 weeks, fixed price",
 				body: "Where AI pays off, what to build first, what to leave alone.",
 				link: { label: "Sales funnel diagnosis", path: "revenue-recovery" },
 			},
 			{
 				name: "Build and launch",
-				price: "$15,000–40,000",
-				term: "4–10 weeks, project",
+				price: "$30,000–80,000",
+				term: "8–20 weeks, project",
 				body: "One system in live operation, with a measured before and after.",
 			},
 			{
 				name: "AI lead, part-time",
-				price: "$6,000–12,000 / month",
-				term: "from 3 months",
+				price: "$12,000–24,000 / month",
+				term: "from 6 months",
 				body: "I own the AI direction: priorities, architecture, team, budget and results.",
 			},
 		],
